@@ -1,0 +1,42 @@
+# Сборка LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.xdv
+*.pdf
+/build/
+dist/
+
+# Логи экспериментов в exp_res/ нужны (run.log, check.log и т. п.)
+!exp_res/**/*.log
+
+# Тяжёлые результаты экспериментов (каждый файл до ~240 МБ, лимит GitHub — 100 МБ).
+# Хранятся локально, пересобираются скриптами из scripts/.
+exp_res/**/pool.csv.gz
+exp_res/**/rows.csv.gz
+exp_res/**/oof_scores.csv.gz
+exp_res/**/per_case_*.csv.gz
+exp_res/**/*.npz
+exp_res/**/*.cbm
+exp_res/paper_table_*.csv
+
+# Python
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+catboost_info/
+
+# OS / editor
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/

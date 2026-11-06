@@ -1,0 +1,105 @@
+{
+ "shards": 8,
+ "tf32": {
+  "matmul_after_load": false,
+  "cudnn": true,
+  "matmul_run": false
+ },
+ "scan": {
+  "scan_dir": "exp_res/steer_scan_SAM",
+  "model": "SAM",
+  "checkpoint": "/home/jovyan/shares/SR006.nfs2/pishugin/temp/rclicks/MODEL_CHECKPOINTS/SAM/sam_vit_b_01ec64.pth",
+  "same_model": true,
+  "same_checkpoint": true,
+  "same_layout": true,
+  "same_split_A": true,
+  "folds": 5,
+  "seed": 0,
+  "vector_shape": [
+   7,
+   256
+  ],
+  "ok": true
+ },
+ "zero_dose": {
+  "forwards": 148,
+  "bit_exact": 148,
+  "failures": [],
+  "ok": true
+ },
+ "own_forward": {
+  "compared": 136,
+  "bit_exact": 136,
+  "failures": [],
+  "ok": true
+ },
+ "zero_dose_multi": {
+  "forwards": 148,
+  "bit_exact": 148,
+  "failures": [],
+  "ok": true
+ },
+ "public_api": {
+  "compared": 1324,
+  "max_abs_iou_diff": 0.0,
+  "where": [],
+  "n_over_1e-4": 0
+ },
+ "public_single": {
+  "compared": 1324,
+  "max_abs_iou_diff": 0.0007459074258804321,
+  "where": [],
+  "n_over_1e-3": 0
+ },
+ "repo_equivalence": {
+  "grad_mm0": {
+   "compared": 203,
+   "max_abs_iou_diff": 0.0018967986106872559
+  },
+  "grad_mm1": {
+   "compared": 203,
+   "max_abs_iou_diff": 0.00568997859954834
+  },
+  "bon_mm0": {
+   "compared": 203,
+   "max_abs_iou_diff": 0.0002015829086303711
+  }
+ },
+ "groups": {
+  "images": 148,
+  "n_images_off": 0,
+  "n_images_not_12_13": 0,
+  "annotations_per_image": {
+   "2": 2,
+   "4": 1,
+   "6": 1,
+   "10": 144
+  },
+  "ok": true
+ },
+ "critical_shifts_json": {
+  "available": true,
+  "bad": {
+   "boxes": 727,
+   "max_abs": 0.0012920000000000154,
+   "share_over_0.01": 0.0,
+   "share_over_0.1": 0.0,
+   "mean_ours": 0.08038181705639616,
+   "mean_json": 0.0803433218707015
+  },
+  "best": {
+   "boxes": 727,
+   "max_abs": 0.007193000000000005,
+   "share_over_0.01": 0.0,
+   "share_over_0.1": 0.0,
+   "mean_ours": 0.9355389532324623,
+   "mean_json": 0.9354572242090784
+  }
+ },
+ "repro": {
+  "available": false
+ },
+ "repro_headsel": {
+  "available": false
+ }
+}

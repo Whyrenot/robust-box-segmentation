@@ -1,0 +1,277 @@
+{
+ "script": "steer_models_scan.py",
+ "created": "2026-10-29 10:03",
+ "model_name": "SAM3",
+ "checkpoint": "",
+ "device": "cuda",
+ "versions": {
+  "torch": "2.10.0+cu128",
+  "segment_anything": "installed",
+  "sam3": "0.1.4"
+ },
+ "layout": {
+  "family": "sam2",
+  "predictor": "SAM3InteractiveImagePredictor",
+  "decoder": "MaskDecoder",
+  "prompt_encoder_path": "sam_prompt_encoder",
+  "mask_decoder_path": "sam_mask_decoder",
+  "frame": 1008.0,
+  "emb_hw": [
+   72,
+   72
+  ],
+  "low_res_hw": [
+   288,
+   288
+  ],
+  "depth": 2,
+  "n_tokens": 9,
+  "token_names": [
+   "obj",
+   "iou",
+   "mask0",
+   "mask1",
+   "mask2",
+   "mask3",
+   "corner_tl",
+   "corner_br",
+   "pad"
+  ],
+  "obj_score_token": true,
+  "n_mask_tokens": 4,
+  "n_sparse": 3,
+  "rows": {
+   "all": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "mask0": [
+    2
+   ],
+   "mask123": [
+    3,
+    4,
+    5
+   ],
+   "prompt": [
+    6,
+    7,
+    8
+   ]
+  },
+  "dynamic_multimask_via_stability": true,
+  "stability_delta": 0.05,
+  "stability_thresh": 0.98,
+  "decoder_training": false,
+  "mask_threshold": 0.0,
+  "iou_prediction_use_sigmoid": true,
+  "use_high_res_features": true
+ },
+ "args": {
+  "model_name": "SAM3",
+  "checkpoint_path": "",
+  "model_type": "vit_b",
+  "root": "/home/jovyan/shares/SR006.nfs2/pishugin/user_study/FOR_TEST",
+  "use": "m",
+  "datasets": [
+   "Berkeley",
+   "GrabCut"
+  ],
+  "reference_csv": "results/sam3full_m.csv",
+  "alphas": [
+   0.5,
+   1.0,
+   2.0,
+   4.0,
+   8.0,
+   12.0,
+   16.0
+  ],
+  "split_seed": 0,
+  "folds": 5,
+  "seed": 0,
+  "batch": 64,
+  "probe_C": 1.0,
+  "probe_iters": 200,
+  "repro_tol": 0.001,
+  "repro_max_frac": 0.2,
+  "repro_mean_tol": 0.002,
+  "keep_tf32": false,
+  "allow_repro_fail": false,
+  "limit_images": 0,
+  "device": "cuda",
+  "out_dir": "exp_res/steer_scan_SAM3"
+ },
+ "sites": [
+  {
+   "id": "prompt_tok",
+   "paths": [
+    "sam_prompt_encoder"
+   ],
+   "kind": "sparse",
+   "groups": [
+    "prompt"
+   ]
+  },
+  {
+   "id": "L1.norm1",
+   "paths": [
+    "sam_mask_decoder.transformer.layers.0.norm1"
+   ],
+   "kind": "tok",
+   "groups": [
+    "all",
+    "mask0",
+    "mask123",
+    "prompt"
+   ]
+  },
+  {
+   "id": "L1.norm2",
+   "paths": [
+    "sam_mask_decoder.transformer.layers.0.norm2"
+   ],
+   "kind": "tok",
+   "groups": [
+    "all",
+    "mask0",
+    "mask123",
+    "prompt"
+   ]
+  },
+  {
+   "id": "L1.norm3",
+   "paths": [
+    "sam_mask_decoder.transformer.layers.0.norm3"
+   ],
+   "kind": "tok",
+   "groups": [
+    "all",
+    "mask0",
+    "mask123",
+    "prompt"
+   ]
+  },
+  {
+   "id": "L1.norm4",
+   "paths": [
+    "sam_mask_decoder.transformer.layers.0.norm4"
+   ],
+   "kind": "img",
+   "groups": [
+    "box"
+   ]
+  },
+  {
+   "id": "L2.norm1",
+   "paths": [
+    "sam_mask_decoder.transformer.layers.1.norm1"
+   ],
+   "kind": "tok",
+   "groups": [
+    "all",
+    "mask0",
+    "mask123",
+    "prompt"
+   ]
+  },
+  {
+   "id": "L2.norm2",
+   "paths": [
+    "sam_mask_decoder.transformer.layers.1.norm2"
+   ],
+   "kind": "tok",
+   "groups": [
+    "all",
+    "mask0",
+    "mask123",
+    "prompt"
+   ]
+  },
+  {
+   "id": "L2.norm3",
+   "paths": [
+    "sam_mask_decoder.transformer.layers.1.norm3"
+   ],
+   "kind": "tok",
+   "groups": [
+    "all",
+    "mask0",
+    "mask123",
+    "prompt"
+   ]
+  },
+  {
+   "id": "L2.norm4",
+   "paths": [
+    "sam_mask_decoder.transformer.layers.1.norm4"
+   ],
+   "kind": "img",
+   "groups": [
+    "box"
+   ]
+  },
+  {
+   "id": "final_norm",
+   "paths": [
+    "sam_mask_decoder.transformer.norm_final_attn"
+   ],
+   "kind": "tok",
+   "groups": [
+    "all",
+    "mask0",
+    "mask123"
+   ]
+  },
+  {
+   "id": "hyper",
+   "paths": [
+    "sam_mask_decoder.output_hypernetworks_mlps.0",
+    "sam_mask_decoder.output_hypernetworks_mlps.1",
+    "sam_mask_decoder.output_hypernetworks_mlps.2",
+    "sam_mask_decoder.output_hypernetworks_mlps.3"
+   ],
+   "kind": "vec",
+   "groups": [
+    "all"
+   ]
+  }
+ ],
+ "datasets": [
+  "COCO_A",
+  "COCO_B",
+  "Berkeley",
+  "GrabCut"
+ ],
+ "images": {
+  "Berkeley": 50,
+  "COCO_A": 25,
+  "COCO_B": 25,
+  "GrabCut": 50
+ },
+ "boxes": {
+  "Berkeley": 1250,
+  "COCO_A": 625,
+  "COCO_B": 625,
+  "GrabCut": 1250
+ },
+ "folds": 5,
+ "alphas": [
+  0.5,
+  1.0,
+  2.0,
+  4.0,
+  8.0,
+  12.0,
+  16.0
+ ],
+ "n_configs": 465,
+ "seconds": 3481
+}

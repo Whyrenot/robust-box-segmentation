@@ -1,0 +1,8 @@
+numpy
+pandas
+scipy
+torch
+catboost
+opencv-python
+pillow
+tqdm

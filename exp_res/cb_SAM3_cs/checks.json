@@ -1,0 +1,55 @@
+{
+ "catboost": {
+  "version": "1.2.10",
+  "task_type": "GPU",
+  "devices": "0",
+  "gpus_visible": 1
+ },
+ "regressor_join": {
+  "boxes_missing_in_rows": 0,
+  "mm0": {
+   "steer_rows": 14940,
+   "max_abs_pred_vs_pool": 5.000000000143778e-07,
+   "max_abs_iou_vs_pool": 4.999847411646385e-07,
+   "max_abs_alpha_vs_pool": 0.0
+  },
+  "mm1": {
+   "steer_rows": 14940,
+   "max_abs_pred_vs_pool": 5.000000000143778e-07,
+   "max_abs_iou_vs_pool": 4.999847411646385e-07,
+   "max_abs_alpha_vs_pool": 0.0
+  },
+  "ok": true
+ },
+ "exclude_A": {
+  "A_images_in_pool": 20,
+  "split_json": "/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/exp_res/steer_scan_SAM3/split.json",
+  "kept_images": 134,
+  "kept_boxes": 1294,
+  "kept_in_split_A": [],
+  "pool_A_in_split_A": true,
+  "ok": true
+ },
+ "features": {
+  "n": 282
+ },
+ "training": {
+  "cfg": "3ffea4687f80de4a",
+  "fold_images": [
+   27,
+   27,
+   27,
+   27,
+   26
+  ],
+  "seconds": [
+   4,
+   5,
+   4,
+   4,
+   4,
+   4
+  ],
+  "all_scored": true
+ }
+}

@@ -1,0 +1,104 @@
+{
+ "shards": 8,
+ "tf32": {
+  "matmul_after_load": false,
+  "cudnn": true,
+  "matmul_run": false
+ },
+ "scan": {
+  "scan_dir": "exp_res/steer_scan_SAM2.1",
+  "model": "SAM2.1",
+  "checkpoint": "/home/jovyan/shares/SR006.nfs2/pishugin/temp/rclicks/MODEL_CHECKPOINTS/SAM2.1/sam2.1_hiera_base_plus.pt",
+  "same_model": true,
+  "same_checkpoint": true,
+  "same_layout": true,
+  "same_split_A": true,
+  "folds": 5,
+  "seed": 0,
+  "vector_shape": [
+   9,
+   256
+  ],
+  "ok": true
+ },
+ "zero_dose": {
+  "forwards": 142,
+  "bit_exact": 142,
+  "failures": [],
+  "ok": true
+ },
+ "own_forward": {
+  "compared": 132,
+  "bit_exact": 132,
+  "failures": [],
+  "ok": true
+ },
+ "zero_dose_multi": {
+  "forwards": 142,
+  "bit_exact": 142,
+  "failures": [],
+  "ok": true
+ },
+ "public_api": {
+  "compared": 1288,
+  "max_abs_iou_diff": 0.0,
+  "where": [],
+  "n_over_1e-4": 0
+ },
+ "public_single": {
+  "compared": 1288,
+  "max_abs_iou_diff": 0.0001258254051208496,
+  "where": [],
+  "n_over_1e-3": 0
+ },
+ "repo_equivalence": {
+  "grad_mm0": {
+   "compared": 196,
+   "max_abs_iou_diff": 0.7201388627290726
+  },
+  "grad_mm1": {
+   "compared": 196,
+   "max_abs_iou_diff": 0.002211332321166992
+  },
+  "bon_mm0": {
+   "compared": 196,
+   "max_abs_iou_diff": 1.9252300262451172e-05
+  }
+ },
+ "groups": {
+  "images": 142,
+  "n_images_off": 0,
+  "n_images_not_12_13": 0,
+  "annotations_per_image": {
+   "2": 2,
+   "6": 1,
+   "10": 139
+  },
+  "ok": true
+ },
+ "critical_shifts_json": {
+  "available": true,
+  "bad": {
+   "boxes": 700,
+   "max_abs": 0.7111289999999999,
+   "share_over_0.01": 0.0014285714285714286,
+   "share_over_0.1": 0.0014285714285714286,
+   "mean_ours": 0.07387802142857142,
+   "mean_json": 0.07287729714285714
+  },
+  "best": {
+   "boxes": 700,
+   "max_abs": 0.008942000000000005,
+   "share_over_0.01": 0.0,
+   "share_over_0.1": 0.0,
+   "mean_ours": 0.9414861757142856,
+   "mean_json": 0.9415124328571429
+  }
+ },
+ "repro": {
+  "available": false
+ },
+ "repro_headsel": {
+  "available": false
+ }
+}

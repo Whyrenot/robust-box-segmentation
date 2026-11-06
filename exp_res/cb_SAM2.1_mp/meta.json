@@ -1,0 +1,142 @@
+{
+ "script": "train_pool_catboost.py",
+ "created": "2026-10-29 22:25",
+ "args": {
+  "pool_dir": "exp_res/pool_SAM2.1_mp",
+  "out_dir": "exp_res/cb_SAM2.1_mp",
+  "apply_model": "",
+  "apply_with": "fold",
+  "task_type": "GPU",
+  "devices": "0",
+  "threads": -1,
+  "loss": "YetiRank",
+  "iterations": 800,
+  "depth": 6,
+  "lr": 0.06,
+  "folds": 5,
+  "seed": 0,
+  "n_boot": 2000,
+  "verbose": 100,
+  "refit": false
+ },
+ "pool_meta": {
+  "model_name": "SAM2.1",
+  "checkpoint": "/home/jovyan/shares/SR006.nfs2/pishugin/temp/rclicks/MODEL_CHECKPOINTS/SAM2.1/sam2.1_hiera_base_plus.pt",
+  "site": "L2.norm3",
+  "alphas": [
+   1.0,
+   2.0,
+   3.0,
+   4.0,
+   6.0,
+   8.0,
+   12.0,
+   16.0,
+   24.0,
+   32.0
+  ],
+  "created": "2026-10-29 21:48",
+  "layout": {
+   "family": "sam2",
+   "predictor": "SAM2ImagePredictor",
+   "decoder": "MaskDecoder",
+   "prompt_encoder_path": "sam_prompt_encoder",
+   "mask_decoder_path": "sam_mask_decoder",
+   "frame": 1024.0,
+   "emb_hw": [
+    64,
+    64
+   ],
+   "low_res_hw": [
+    256,
+    256
+   ],
+   "depth": 2,
+   "n_tokens": 9,
+   "token_names": [
+    "obj",
+    "iou",
+    "mask0",
+    "mask1",
+    "mask2",
+    "mask3",
+    "corner_tl",
+    "corner_br",
+    "pad"
+   ],
+   "obj_score_token": true,
+   "n_mask_tokens": 4,
+   "n_sparse": 3,
+   "rows": {
+    "all": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "mask0": [
+     2
+    ],
+    "mask123": [
+     3,
+     4,
+     5
+    ],
+    "prompt": [
+     6,
+     7,
+     8
+    ]
+   },
+   "dynamic_multimask_via_stability": true,
+   "stability_delta": 0.05,
+   "stability_thresh": 0.98,
+   "decoder_training": false,
+   "mask_threshold": 0.0,
+   "iou_prediction_use_sigmoid": true,
+   "use_high_res_features": true
+  }
+ },
+ "alpha_star": {
+  "0": {
+   "cand_id": 4,
+   "alpha": 6.0,
+   "mean_iou_A": 0.8889661355256103,
+   "boxes_A": 1250
+  },
+  "1": {
+   "cand_id": 4,
+   "alpha": 6.0,
+   "mean_iou_A": 0.8839527751667425,
+   "boxes_A": 1250
+  }
+ },
+ "boxes": 23749,
+ "candidates": 1567434,
+ "candidates_per_box": 66.0,
+ "training": {
+  "cfg": "932b249e25295db4",
+  "fold_images": [
+   95,
+   95,
+   95,
+   95,
+   95
+  ],
+  "seconds": [
+   95,
+   71,
+   13,
+   12,
+   12,
+   78
+  ],
+  "all_scored": true
+ },
+ "seconds": 361
+}

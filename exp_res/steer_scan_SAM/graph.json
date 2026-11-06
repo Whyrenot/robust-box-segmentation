@@ -1,0 +1,814 @@
+{
+ "nodes": [
+  {
+   "id": "box",
+   "label": "box prompt",
+   "lane": 0,
+   "row": 0,
+   "code": "SamPredictor.predict_torch(boxes=...)  [1024 frame, xyxy]",
+   "kind": "var",
+   "key": "",
+   "note": ""
+  },
+  {
+   "id": "img_emb",
+   "label": "image embedding",
+   "lane": 3,
+   "row": 0,
+   "code": "image_encoder(...) -> predictor.features",
+   "kind": "const",
+   "key": "",
+   "note": "64 x 64 x 256; the same for every box of the image."
+  },
+  {
+   "id": "img_pe",
+   "label": "image positional encoding",
+   "lane": 2,
+   "row": 0,
+   "code": "prompt_encoder.get_dense_pe()",
+   "kind": "const",
+   "key": "prompt_encoder.pe_layer",
+   "note": ""
+  },
+  {
+   "id": "corner_pe",
+   "label": "positional encoding (corners)",
+   "lane": 0,
+   "row": 1,
+   "code": "prompt_encoder.pe_layer.forward_with_coords(corners + 0.5)",
+   "kind": "var",
+   "key": "",
+   "note": ""
+  },
+  {
+   "id": "corner_emb",
+   "label": "learned corner embeddings",
+   "lane": 1,
+   "row": 1,
+   "code": "prompt_encoder.point_embeddings[2], [3]",
+   "kind": "const",
+   "key": "",
+   "note": ""
+  },
+  {
+   "id": "prompt_tok",
+   "label": "prompt tokens",
+   "lane": 0,
+   "row": 2,
+   "code": "prompt_encoder(...) -> sparse_embeddings (2 x 256)",
+   "kind": "var",
+   "key": "prompt_encoder",
+   "note": ""
+  },
+  {
+   "id": "no_mask",
+   "label": "'no mask' embedding",
+   "lane": 2,
+   "row": 2,
+   "code": "prompt_encoder.no_mask_embed -> dense_embeddings",
+   "kind": "const",
+   "key": "",
+   "note": ""
+  },
+  {
+   "id": "out_tok",
+   "label": "output tokens",
+   "lane": 0,
+   "row": 3,
+   "code": "iou_token, mask_tokens",
+   "kind": "const",
+   "key": "",
+   "note": ""
+  },
+  {
+   "id": "tokens",
+   "label": "output tokens + prompt tokens",
+   "lane": 1,
+   "row": 3,
+   "code": "mask_decoder.predict_masks: tokens = cat(output_tokens, sparse)  (7 tokens: iou, mask0, mask1, mask2, mask3, corner_tl, corner_br)",
+   "kind": "var",
+   "key": "",
+   "note": "Also re-added before every attention (the prompt-token re-add is not drawn)."
+  },
+  {
+   "id": "src",
+   "label": "image embedding + 'no mask'",
+   "lane": 3,
+   "row": 3,
+   "code": "mask_decoder.predict_masks: src = image_embeddings + dense",
+   "kind": "const",
+   "key": "",
+   "note": ""
+  },
+  {
+   "id": "L1.self",
+   "label": "self attn.",
+   "lane": 0,
+   "row": 4,
+   "code": "mask_decoder.transformer.layers.0.self_attn",
+   "kind": "var",
+   "key": "mask_decoder.transformer.layers.0.self_attn",
+   "note": "Layer 1 (skip_first_layer_pe): q = k = v = tokens, no residual."
+  },
+  {
+   "id": "L1.norm1",
+   "label": "norm (no residual)",
+   "lane": 1,
+   "row": 5,
+   "code": "mask_decoder.transformer.layers.0.norm1",
+   "kind": "var",
+   "key": "mask_decoder.transformer.layers.0.norm1",
+   "note": ""
+  },
+  {
+   "id": "L1.t2i",
+   "label": "token to image attn.",
+   "lane": 2,
+   "row": 6,
+   "code": "mask_decoder.transformer.layers.0.cross_attn_token_to_image",
+   "kind": "var",
+   "key": "mask_decoder.transformer.layers.0.cross_attn_token_to_image",
+   "note": ""
+  },
+  {
+   "id": "L1.norm2",
+   "label": "add & norm",
+   "lane": 1,
+   "row": 7,
+   "code": "mask_decoder.transformer.layers.0.norm2",
+   "kind": "var",
+   "key": "mask_decoder.transformer.layers.0.norm2",
+   "note": ""
+  },
+  {
+   "id": "L1.mlp",
+   "label": "mlp",
+   "lane": 0,
+   "row": 8,
+   "code": "mask_decoder.transformer.layers.0.mlp",
+   "kind": "var",
+   "key": "mask_decoder.transformer.layers.0.mlp",
+   "note": ""
+  },
+  {
+   "id": "L1.norm3",
+   "label": "add & norm",
+   "lane": 1,
+   "row": 9,
+   "code": "mask_decoder.transformer.layers.0.norm3",
+   "kind": "var",
+   "key": "mask_decoder.transformer.layers.0.norm3",
+   "note": ""
+  },
+  {
+   "id": "L1.i2t",
+   "label": "image to token attn.",
+   "lane": 2,
+   "row": 10,
+   "code": "mask_decoder.transformer.layers.0.cross_attn_image_to_token",
+   "kind": "var",
+   "key": "mask_decoder.transformer.layers.0.cross_attn_image_to_token",
+   "note": ""
+  },
+  {
+   "id": "L1.norm4",
+   "label": "add & norm",
+   "lane": 3,
+   "row": 11,
+   "code": "mask_decoder.transformer.layers.0.norm4  (updated image embedding, 4096 x 256)",
+   "kind": "var",
+   "key": "mask_decoder.transformer.layers.0.norm4",
+   "note": ""
+  },
+  {
+   "id": "L2.self",
+   "label": "self attn.",
+   "lane": 0,
+   "row": 12,
+   "code": "mask_decoder.transformer.layers.1.self_attn",
+   "kind": "var",
+   "key": "mask_decoder.transformer.layers.1.self_attn",
+   "note": ""
+  },
+  {
+   "id": "L2.norm1",
+   "label": "add & norm",
+   "lane": 1,
+   "row": 13,
+   "code": "mask_decoder.transformer.layers.1.norm1",
+   "kind": "var",
+   "key": "mask_decoder.transformer.layers.1.norm1",
+   "note": ""
+  },
+  {
+   "id": "L2.t2i",
+   "label": "token to image attn.",
+   "lane": 2,
+   "row": 14,
+   "code": "mask_decoder.transformer.layers.1.cross_attn_token_to_image",
+   "kind": "var",
+   "key": "mask_decoder.transformer.layers.1.cross_attn_token_to_image",
+   "note": ""
+  },
+  {
+   "id": "L2.norm2",
+   "label": "add & norm",
+   "lane": 1,
+   "row": 15,
+   "code": "mask_decoder.transformer.layers.1.norm2",
+   "kind": "var",
+   "key": "mask_decoder.transformer.layers.1.norm2",
+   "note": ""
+  },
+  {
+   "id": "L2.mlp",
+   "label": "mlp",
+   "lane": 0,
+   "row": 16,
+   "code": "mask_decoder.transformer.layers.1.mlp",
+   "kind": "var",
+   "key": "mask_decoder.transformer.layers.1.mlp",
+   "note": ""
+  },
+  {
+   "id": "L2.norm3",
+   "label": "add & norm",
+   "lane": 1,
+   "row": 17,
+   "code": "mask_decoder.transformer.layers.1.norm3",
+   "kind": "var",
+   "key": "mask_decoder.transformer.layers.1.norm3",
+   "note": ""
+  },
+  {
+   "id": "L2.i2t",
+   "label": "image to token attn.",
+   "lane": 2,
+   "row": 18,
+   "code": "mask_decoder.transformer.layers.1.cross_attn_image_to_token",
+   "kind": "var",
+   "key": "mask_decoder.transformer.layers.1.cross_attn_image_to_token",
+   "note": ""
+  },
+  {
+   "id": "L2.norm4",
+   "label": "add & norm",
+   "lane": 3,
+   "row": 19,
+   "code": "mask_decoder.transformer.layers.1.norm4  (updated image embedding, 4096 x 256)",
+   "kind": "var",
+   "key": "mask_decoder.transformer.layers.1.norm4",
+   "note": ""
+  },
+  {
+   "id": "final_t2i",
+   "label": "token to image attn.",
+   "lane": 2,
+   "row": 20,
+   "code": "mask_decoder.transformer.final_attn_token_to_image",
+   "kind": "var",
+   "key": "mask_decoder.transformer.final_attn_token_to_image",
+   "note": ""
+  },
+  {
+   "id": "final_norm",
+   "label": "add & norm",
+   "lane": 1,
+   "row": 21,
+   "code": "mask_decoder.transformer.norm_final_attn",
+   "kind": "var",
+   "key": "mask_decoder.transformer.norm_final_attn",
+   "note": ""
+  },
+  {
+   "id": "iou_tok",
+   "label": "IoU output token",
+   "lane": 0,
+   "row": 22,
+   "code": "hs[:, 0]",
+   "kind": "var",
+   "key": "",
+   "note": ""
+  },
+  {
+   "id": "mask_tok",
+   "label": "mask output tokens 0–3",
+   "lane": 1,
+   "row": 22,
+   "code": "hs[:, 1:5]",
+   "kind": "var",
+   "key": "",
+   "note": ""
+  },
+  {
+   "id": "upscaled",
+   "label": "2x conv. trans.",
+   "lane": 3,
+   "row": 22,
+   "code": "mask_decoder.output_upscaling",
+   "kind": "var",
+   "key": "mask_decoder.output_upscaling",
+   "note": ""
+  },
+  {
+   "id": "iou_scores",
+   "label": "IoU scores",
+   "lane": 0,
+   "row": 23,
+   "code": "mask_decoder.iou_prediction_head -> iou_pred (4)",
+   "kind": "var",
+   "key": "mask_decoder.iou_prediction_head",
+   "note": ""
+  },
+  {
+   "id": "hyper",
+   "label": "4 MLPs -> dynamic classifiers",
+   "lane": 1,
+   "row": 23,
+   "code": "mask_decoder.output_hypernetworks_mlps.0–3",
+   "kind": "var",
+   "key": "mask_decoder.output_hypernetworks_mlps",
+   "note": ""
+  },
+  {
+   "id": "low_res",
+   "label": "point-wise product",
+   "lane": 2,
+   "row": 24,
+   "code": "hyper_in @ upscaled -> masks (4 x 256 x 256 logits)",
+   "kind": "var",
+   "key": "",
+   "note": ""
+  },
+  {
+   "id": "select",
+   "label": "mask choice",
+   "lane": 2,
+   "row": 25,
+   "code": "multimask=False: token 0; multimask=True: argmax IoU of 1–3",
+   "kind": "var",
+   "key": "",
+   "note": ""
+  },
+  {
+   "id": "mask_logits",
+   "label": "upscaled mask logits",
+   "lane": 2,
+   "row": 26,
+   "code": "Sam.postprocess_masks -> original size",
+   "kind": "var",
+   "key": "",
+   "note": ""
+  },
+  {
+   "id": "mask",
+   "label": "mask",
+   "lane": 2,
+   "row": 27,
+   "code": "logits > 0",
+   "kind": "var",
+   "key": "",
+   "note": ""
+  }
+ ],
+ "edges": [
+  {
+   "id": "box>corner_pe",
+   "src": "box",
+   "dst": "corner_pe",
+   "role": "flow",
+   "label": "+0.5, / frame, Fourier PE"
+  },
+  {
+   "id": "corner_pe>prompt_tok",
+   "src": "corner_pe",
+   "dst": "prompt_tok",
+   "role": "flow",
+   "label": "+"
+  },
+  {
+   "id": "corner_emb>prompt_tok",
+   "src": "corner_emb",
+   "dst": "prompt_tok",
+   "role": "flow",
+   "label": "+"
+  },
+  {
+   "id": "prompt_tok>tokens",
+   "src": "prompt_tok",
+   "dst": "tokens",
+   "role": "flow",
+   "label": "concat"
+  },
+  {
+   "id": "out_tok>tokens",
+   "src": "out_tok",
+   "dst": "tokens",
+   "role": "flow",
+   "label": "concat"
+  },
+  {
+   "id": "img_emb>src",
+   "src": "img_emb",
+   "dst": "src",
+   "role": "flow",
+   "label": "+"
+  },
+  {
+   "id": "no_mask>src",
+   "src": "no_mask",
+   "dst": "src",
+   "role": "flow",
+   "label": "+"
+  },
+  {
+   "id": "tokens>L1.self",
+   "src": "tokens",
+   "dst": "L1.self",
+   "role": "flow",
+   "label": "q = k = v"
+  },
+  {
+   "id": "L1.self>L1.norm1",
+   "src": "L1.self",
+   "dst": "L1.norm1",
+   "role": "flow",
+   "label": "no residual"
+  },
+  {
+   "id": "L1.norm1>L1.t2i",
+   "src": "L1.norm1",
+   "dst": "L1.t2i",
+   "role": "flow",
+   "label": "q"
+  },
+  {
+   "id": "src>L1.t2i",
+   "src": "src",
+   "dst": "L1.t2i",
+   "role": "flow",
+   "label": "k, v"
+  },
+  {
+   "id": "img_pe>L1.t2i",
+   "src": "img_pe",
+   "dst": "L1.t2i",
+   "role": "pe",
+   "label": "image PE (k)"
+  },
+  {
+   "id": "L1.norm1>L1.norm2",
+   "src": "L1.norm1",
+   "dst": "L1.norm2",
+   "role": "res",
+   "label": "residual"
+  },
+  {
+   "id": "L1.t2i>L1.norm2",
+   "src": "L1.t2i",
+   "dst": "L1.norm2",
+   "role": "flow",
+   "label": "+"
+  },
+  {
+   "id": "L1.norm2>L1.mlp",
+   "src": "L1.norm2",
+   "dst": "L1.mlp",
+   "role": "flow",
+   "label": ""
+  },
+  {
+   "id": "L1.norm2>L1.norm3",
+   "src": "L1.norm2",
+   "dst": "L1.norm3",
+   "role": "res",
+   "label": "residual"
+  },
+  {
+   "id": "L1.mlp>L1.norm3",
+   "src": "L1.mlp",
+   "dst": "L1.norm3",
+   "role": "flow",
+   "label": "+"
+  },
+  {
+   "id": "L1.norm3>L1.i2t",
+   "src": "L1.norm3",
+   "dst": "L1.i2t",
+   "role": "flow",
+   "label": "k, v (tokens)"
+  },
+  {
+   "id": "src>L1.i2t",
+   "src": "src",
+   "dst": "L1.i2t",
+   "role": "flow",
+   "label": "q (image)"
+  },
+  {
+   "id": "img_pe>L1.i2t",
+   "src": "img_pe",
+   "dst": "L1.i2t",
+   "role": "pe",
+   "label": "image PE (q)"
+  },
+  {
+   "id": "src>L1.norm4",
+   "src": "src",
+   "dst": "L1.norm4",
+   "role": "res",
+   "label": "residual"
+  },
+  {
+   "id": "L1.i2t>L1.norm4",
+   "src": "L1.i2t",
+   "dst": "L1.norm4",
+   "role": "flow",
+   "label": "+"
+  },
+  {
+   "id": "L1.norm3>L2.self",
+   "src": "L1.norm3",
+   "dst": "L2.self",
+   "role": "flow",
+   "label": "q, k (+PE), v"
+  },
+  {
+   "id": "L1.norm3>L2.norm1",
+   "src": "L1.norm3",
+   "dst": "L2.norm1",
+   "role": "res",
+   "label": "residual"
+  },
+  {
+   "id": "L2.self>L2.norm1",
+   "src": "L2.self",
+   "dst": "L2.norm1",
+   "role": "flow",
+   "label": "+"
+  },
+  {
+   "id": "L2.norm1>L2.t2i",
+   "src": "L2.norm1",
+   "dst": "L2.t2i",
+   "role": "flow",
+   "label": "q"
+  },
+  {
+   "id": "L1.norm4>L2.t2i",
+   "src": "L1.norm4",
+   "dst": "L2.t2i",
+   "role": "flow",
+   "label": "k, v"
+  },
+  {
+   "id": "img_pe>L2.t2i",
+   "src": "img_pe",
+   "dst": "L2.t2i",
+   "role": "pe",
+   "label": "image PE (k)"
+  },
+  {
+   "id": "L2.norm1>L2.norm2",
+   "src": "L2.norm1",
+   "dst": "L2.norm2",
+   "role": "res",
+   "label": "residual"
+  },
+  {
+   "id": "L2.t2i>L2.norm2",
+   "src": "L2.t2i",
+   "dst": "L2.norm2",
+   "role": "flow",
+   "label": "+"
+  },
+  {
+   "id": "L2.norm2>L2.mlp",
+   "src": "L2.norm2",
+   "dst": "L2.mlp",
+   "role": "flow",
+   "label": ""
+  },
+  {
+   "id": "L2.norm2>L2.norm3",
+   "src": "L2.norm2",
+   "dst": "L2.norm3",
+   "role": "res",
+   "label": "residual"
+  },
+  {
+   "id": "L2.mlp>L2.norm3",
+   "src": "L2.mlp",
+   "dst": "L2.norm3",
+   "role": "flow",
+   "label": "+"
+  },
+  {
+   "id": "L2.norm3>L2.i2t",
+   "src": "L2.norm3",
+   "dst": "L2.i2t",
+   "role": "flow",
+   "label": "k, v (tokens)"
+  },
+  {
+   "id": "L1.norm4>L2.i2t",
+   "src": "L1.norm4",
+   "dst": "L2.i2t",
+   "role": "flow",
+   "label": "q (image)"
+  },
+  {
+   "id": "img_pe>L2.i2t",
+   "src": "img_pe",
+   "dst": "L2.i2t",
+   "role": "pe",
+   "label": "image PE (q)"
+  },
+  {
+   "id": "L1.norm4>L2.norm4",
+   "src": "L1.norm4",
+   "dst": "L2.norm4",
+   "role": "res",
+   "label": "residual"
+  },
+  {
+   "id": "L2.i2t>L2.norm4",
+   "src": "L2.i2t",
+   "dst": "L2.norm4",
+   "role": "flow",
+   "label": "+"
+  },
+  {
+   "id": "L2.norm3>final_t2i",
+   "src": "L2.norm3",
+   "dst": "final_t2i",
+   "role": "flow",
+   "label": "q"
+  },
+  {
+   "id": "L2.norm4>final_t2i",
+   "src": "L2.norm4",
+   "dst": "final_t2i",
+   "role": "flow",
+   "label": "k, v"
+  },
+  {
+   "id": "img_pe>final_t2i",
+   "src": "img_pe",
+   "dst": "final_t2i",
+   "role": "pe",
+   "label": "image PE (k)"
+  },
+  {
+   "id": "L2.norm3>final_norm",
+   "src": "L2.norm3",
+   "dst": "final_norm",
+   "role": "res",
+   "label": "residual"
+  },
+  {
+   "id": "final_t2i>final_norm",
+   "src": "final_t2i",
+   "dst": "final_norm",
+   "role": "flow",
+   "label": "+"
+  },
+  {
+   "id": "final_norm>iou_tok",
+   "src": "final_norm",
+   "dst": "iou_tok",
+   "role": "flow",
+   "label": "token 0"
+  },
+  {
+   "id": "final_norm>mask_tok",
+   "src": "final_norm",
+   "dst": "mask_tok",
+   "role": "flow",
+   "label": "tokens 1–4"
+  },
+  {
+   "id": "L2.norm4>upscaled",
+   "src": "L2.norm4",
+   "dst": "upscaled",
+   "role": "flow",
+   "label": "image embedding"
+  },
+  {
+   "id": "iou_tok>iou_scores",
+   "src": "iou_tok",
+   "dst": "iou_scores",
+   "role": "flow",
+   "label": ""
+  },
+  {
+   "id": "mask_tok>hyper",
+   "src": "mask_tok",
+   "dst": "hyper",
+   "role": "flow",
+   "label": ""
+  },
+  {
+   "id": "hyper>low_res",
+   "src": "hyper",
+   "dst": "low_res",
+   "role": "flow",
+   "label": "classifier weights"
+  },
+  {
+   "id": "upscaled>low_res",
+   "src": "upscaled",
+   "dst": "low_res",
+   "role": "flow",
+   "label": "upscaled embedding"
+  },
+  {
+   "id": "low_res>select",
+   "src": "low_res",
+   "dst": "select",
+   "role": "flow",
+   "label": ""
+  },
+  {
+   "id": "iou_scores>select",
+   "src": "iou_scores",
+   "dst": "select",
+   "role": "flow",
+   "label": "argmax IoU"
+  },
+  {
+   "id": "select>mask_logits",
+   "src": "select",
+   "dst": "mask_logits",
+   "role": "flow",
+   "label": ""
+  },
+  {
+   "id": "mask_logits>mask",
+   "src": "mask_logits",
+   "dst": "mask",
+   "role": "flow",
+   "label": "> thr"
+  }
+ ],
+ "groups": [
+  {
+   "label": "prompt encoder",
+   "code": "prompt_encoder",
+   "row0": 0,
+   "row1": 2,
+   "lane0": 0,
+   "lane1": 1
+  },
+  {
+   "label": "decoder layer 1",
+   "code": "mask_decoder.transformer.layers.0",
+   "row0": 4,
+   "row1": 11,
+   "lane0": 0,
+   "lane1": 3
+  },
+  {
+   "label": "decoder layer 2",
+   "code": "mask_decoder.transformer.layers.1",
+   "row0": 12,
+   "row1": 19,
+   "lane0": 0,
+   "lane1": 3
+  },
+  {
+   "label": "final attention",
+   "code": "mask_decoder.transformer.final_attn_token_to_image / norm_final_attn",
+   "row0": 20,
+   "row1": 21,
+   "lane0": 0,
+   "lane1": 3
+  },
+  {
+   "label": "output heads",
+   "code": "mask_decoder",
+   "row0": 22,
+   "row1": 27,
+   "lane0": 0,
+   "lane1": 3
+  }
+ ],
+ "lanes": [
+  {
+   "id": "S",
+   "label": "token sub-layers"
+  },
+  {
+   "id": "T",
+   "label": "tokens (residual stream)"
+  },
+  {
+   "id": "X",
+   "label": "cross-attention"
+  },
+  {
+   "id": "I",
+   "label": "image embedding (residual stream)"
+  }
+ ]
+}

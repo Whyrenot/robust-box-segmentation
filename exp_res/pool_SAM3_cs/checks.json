@@ -1,0 +1,212 @@
+{
+ "shards": 8,
+ "tf32": {
+  "matmul_after_load": true,
+  "cudnn": true,
+  "matmul_run": false
+ },
+ "scan": {
+  "scan_dir": "exp_res/steer_scan_SAM3",
+  "model": "SAM3",
+  "checkpoint": "",
+  "same_model": true,
+  "same_checkpoint": true,
+  "same_layout": true,
+  "same_split_A": true,
+  "folds": 5,
+  "seed": 0,
+  "vector_shape": [
+   9,
+   256
+  ],
+  "ok": true
+ },
+ "zero_dose": {
+  "forwards": 154,
+  "bit_exact": 154,
+  "failures": [],
+  "ok": true
+ },
+ "own_forward": {
+  "compared": 142,
+  "bit_exact": 142,
+  "failures": [],
+  "ok": true
+ },
+ "zero_dose_multi": {
+  "forwards": 154,
+  "bit_exact": 154,
+  "failures": [],
+  "ok": true
+ },
+ "public_api": {
+  "compared": 1340,
+  "max_abs_iou_diff": 0.0,
+  "where": [],
+  "n_over_1e-4": 0
+ },
+ "public_single": {
+  "compared": 1340,
+  "max_abs_iou_diff": 0.9681571125984192,
+  "where": [
+   "COCO/COCO_MVal_apple01_000000216277/mm0: 0.0062",
+   "COCO/COCO_MVal_apple01_000000216277/mm1: 0.00103",
+   "Berkeley/Berkeley_157055/mm0: 0.00134",
+   "Berkeley/Berkeley_157055/mm1: 0.00134",
+   "GrabCut/GrabCut_124080/mm0: 0.00248",
+   "GrabCut/GrabCut_124080/mm1: 0.00248",
+   "DAVIS/DAVIS_077/mm0: 0.0134",
+   "DAVIS/DAVIS_077/mm1: 0.0134",
+   "PASCAL/PASCAL_VOC_109/mm0: 0.864",
+   "PASCAL/PASCAL_VOC_109/mm1: 0.864",
+   "ACDC/ACDC_11801/mm1: 0.0049",
+   "MedScribble/MedScribble_HipXRay_retrieved_2023_07_10_image_130_axis0_midslice/mm0: 0.763",
+   "MedScribble/MedScribble_HipXRay_retrieved_2023_07_10_image_130_axis0_midslice/mm1: 0.763",
+   "GrabCut/GrabCut_153077/mm0: 0.868",
+   "GrabCut/GrabCut_153077/mm1: 0.868",
+   "DAVIS/DAVIS_086/mm0: 0.0115",
+   "DAVIS/DAVIS_086/mm1: 0.0115",
+   "PASCAL/PASCAL_VOC_111/mm0: 0.00139",
+   "PASCAL/PASCAL_VOC_111/mm1: 0.00391",
+   "ADE20K/ADE20K_ADE_val_00000157/mm0: 0.475",
+   "ADE20K/ADE20K_ADE_val_00000157/mm1: 0.0427",
+   "TETRIS/TETRIS_88qUjCneZhM/mm0: 0.00735",
+   "TETRIS/TETRIS_88qUjCneZhM/mm1: 0.00735",
+   "ACDC/ACDC_12401/mm0: 0.879",
+   "MedScribble/MedScribble_WBC_CV_008_axis0_midslice/mm0: 0.722",
+   "MedScribble/MedScribble_WBC_CV_008_axis0_midslice/mm1: 0.722",
+   "COCO/COCO_MVal_bear05_000000307658/mm0: 0.00184",
+   "COCO/COCO_MVal_bear05_000000307658/mm1: 0.00184",
+   "GrabCut/GrabCut_153093/mm0: 0.0271",
+   "GrabCut/GrabCut_153093/mm1: 0.0271",
+   "DAVIS/DAVIS_135/mm0: 0.402",
+   "DAVIS/DAVIS_135/mm1: 0.402",
+   "ADE20K/ADE20K_ADE_val_00000177/mm0: 0.415",
+   "ADE20K/ADE20K_ADE_val_00000177/mm1: 0.415",
+   "ACDC/ACDC_10213/mm0: 0.00164",
+   "ACDC/ACDC_10213/mm1: 0.00389",
+   "COCO/COCO_MVal_bed01_000000483531/mm0: 0.00263",
+   "COCO/COCO_MVal_bed01_000000483531/mm1: 0.00263",
+   "GrabCut/GrabCut_181079/mm0: 0.748",
+   "GrabCut/GrabCut_181079/mm1: 0.00235",
+   "PASCAL/PASCAL_VOC_149/mm1: 0.00128",
+   "ADE20K/ADE20K_ADE_val_00000195/mm0: 0.00387",
+   "ADE20K/ADE20K_ADE_val_00000195/mm1: 0.00387",
+   "ACDC/ACDC_10901/mm0: 0.00121",
+   "ACDC/ACDC_10901/mm1: 0.00121",
+   "BUID/BUID_131/mm0: 0.0951",
+   "Berkeley/Berkeley_102061/mm0: 0.0799",
+   "Berkeley/Berkeley_102061/mm1: 0.0799",
+   "PASCAL/PASCAL_VOC_173/mm0: 0.00111",
+   "PASCAL/PASCAL_VOC_173/mm1: 0.00184",
+   "ADE20K/ADE20K_ADE_val_00000060/mm0: 0.0667",
+   "ADE20K/ADE20K_ADE_val_00000060/mm1: 0.0667",
+   "TETRIS/TETRIS_MNtag_eXMKw/mm0: 0.00146",
+   "TETRIS/TETRIS_MNtag_eXMKw/mm1: 0.00146",
+   "ACDC/ACDC_11201/mm0: 0.907",
+   "ACDC/ACDC_11201/mm1: 0.0309",
+   "MedScribble/MedScribble_BTCV_Cervix_0763890-Image_axis1_maxslice/mm0: 0.713",
+   "MedScribble/MedScribble_BTCV_Cervix_0763890-Image_axis1_maxslice/mm1: 0.00414",
+   "GrabCut/GrabCut_24077/mm0: 0.0026",
+   "GrabCut/GrabCut_24077/mm1: 0.0026",
+   "DAVIS/DAVIS_022/mm0: 0.653",
+   "DAVIS/DAVIS_022/mm1: 0.653",
+   "PASCAL/PASCAL_VOC_185/mm0: 0.0122",
+   "PASCAL/PASCAL_VOC_185/mm1: 0.0122",
+   "ADE20K/ADE20K_ADE_val_00000074/mm0: 0.748",
+   "ADE20K/ADE20K_ADE_val_00000074/mm1: 0.748",
+   "TETRIS/TETRIS_ND9W782cP-Q/mm0: 0.0158",
+   "TETRIS/TETRIS_ND9W782cP-Q/mm1: 0.0158",
+   "ACDC/ACDC_11212/mm0: 0.00153",
+   "ACDC/ACDC_11212/mm1: 0.00153",
+   "MedScribble/MedScribble_BTCV_Cervix_5176452-Image_axis1_maxslice/mm0: 0.808",
+   "MedScribble/MedScribble_BTCV_Cervix_5176452-Image_axis1_maxslice/mm1: 0.00277",
+   "Berkeley/Berkeley_109053/mm0: 0.957",
+   "Berkeley/Berkeley_109053/mm1: 0.957",
+   "GrabCut/GrabCut_271008/mm0: 0.724",
+   "GrabCut/GrabCut_271008/mm1: 0.724",
+   "DAVIS/DAVIS_030/mm0: 0.0107",
+   "DAVIS/DAVIS_030/mm1: 0.0107",
+   "PASCAL/PASCAL_VOC_201/mm0: 0.968",
+   "PASCAL/PASCAL_VOC_201/mm1: 0.00893",
+   "ADE20K/ADE20K_ADE_val_00000094/mm0: 0.0154",
+   "ADE20K/ADE20K_ADE_val_00000094/mm1: 0.0154",
+   "TETRIS/TETRIS_1BNo7K8MmyQ/mm0: 0.775",
+   "TETRIS/TETRIS_1BNo7K8MmyQ/mm1: 0.775",
+   "ACDC/ACDC_11401/mm0: 0.012",
+   "ACDC/ACDC_11401/mm1: 0.012",
+   "MedScribble/MedScribble_BTCV_Cervix_8745574-Image_axis1_maxslice/mm0: 0.812",
+   "MedScribble/MedScribble_BTCV_Cervix_8745574-Image_axis1_maxslice/mm1: 0.00243",
+   "COCO/COCO_MVal_cow09_000000580418/mm0: 0.0356",
+   "Berkeley/Berkeley_126007/mm0: 0.0199",
+   "Berkeley/Berkeley_126007/mm1: 0.0199",
+   "GrabCut/GrabCut_69020/mm0: 0.00641",
+   "GrabCut/GrabCut_69020/mm1: 0.00641",
+   "DAVIS/DAVIS_031/mm0: 0.855",
+   "DAVIS/DAVIS_031/mm1: 0.855",
+   "PASCAL/PASCAL_VOC_387/mm0: 0.00109",
+   "PASCAL/PASCAL_VOC_387/mm1: 0.00109",
+   "ADE20K/ADE20K_ADE_val_00000118/mm0: 0.00112",
+   "ADE20K/ADE20K_ADE_val_00000118/mm1: 0.00112",
+   "TETRIS/TETRIS_4OEmTT-tpR8/mm0: 0.00457",
+   "TETRIS/TETRIS_4OEmTT-tpR8/mm1: 0.00457",
+   "ACDC/ACDC_11601/mm0: 0.00191",
+   "ACDC/ACDC_11601/mm1: 0.00708",
+   "MedScribble/MedScribble_CHAOS_CT_19_axis0_midslice/mm0: 0.00197",
+   "MedScribble/MedScribble_CHAOS_CT_19_axis0_midslice/mm1: 0.00197"
+  ],
+  "n_over_1e-3": 295
+ },
+ "repo_equivalence": {
+  "grad_mm0": {
+   "compared": 210,
+   "max_abs_iou_diff": 0.984619770111749
+  },
+  "grad_mm1": {
+   "compared": 210,
+   "max_abs_iou_diff": 0.9920237994811032
+  },
+  "bon_mm0": {
+   "compared": 210,
+   "max_abs_iou_diff": 0.05453759431838989
+  }
+ },
+ "groups": {
+  "images": 154,
+  "n_images_off": 0,
+  "n_images_not_12_13": 0,
+  "annotations_per_image": {
+   "2": 3,
+   "4": 2,
+   "6": 2,
+   "8": 1,
+   "10": 146
+  },
+  "ok": true
+ },
+ "critical_shifts_json": {
+  "available": true,
+  "bad": {
+   "boxes": 747,
+   "max_abs": 0.975226,
+   "share_over_0.01": 0.13788487282463185,
+   "share_over_0.1": 0.08165997322623829,
+   "mean_ours": 0.11348763319946452,
+   "mean_json": 0.04672627576974565
+  },
+  "best": {
+   "boxes": 747,
+   "max_abs": 0.837892,
+   "share_over_0.01": 0.024096385542168676,
+   "share_over_0.1": 0.0107095046854083,
+   "mean_ours": 0.9367576613119143,
+   "mean_json": 0.9405695796519412
+  }
+ },
+ "repro": {
+  "available": false
+ },
+ "repro_headsel": {
+  "available": false
+ }
+}

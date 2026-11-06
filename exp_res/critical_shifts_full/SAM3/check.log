@@ -1,0 +1,15 @@
+[env_dispatch] --model_name SAM3 requires conda env 'sam3' (created by scripts/setup_repo.sh); re-launching there ...
+2026-10-29 09:03:17.176 | INFO     | heatmaps.comp_hw_smoothed:load_sam3_model:542 - SAM3: using its own SAM3InteractiveImagePredictor
+COCO: 50 images
+Berkeley: 50 images
+GrabCut: 50 images
+DAVIS: 50 images
+PASCAL: 50 images
+ADE20K: 50 images
+TETRIS: 50 images
+ACDC: 50 images
+BUID: 50 images
+MedScribble: 50 images
+[check] SAM3 on COCO_MVal_cow09_000000580418.png (TF32 matmul off): mask IoU vs predict(), one box per call min 1.0000; batch of 8 min 0.9628 (all: 1.000, 0.963, 0.972, 0.986, 1.000, 1.000, 1.000, 0.996); CSV frame vs SAM-1 1024 frame max err 0.00e+00; tight GT box IoU 0.933
+[check] warning: one box per call matches predict(), a batch slightly less: batch-dependent numerics, not the box frame
+[check] 2048 boxes in 1.5 s at batch 512: this image's grid (273920 boxes) ~3.2 min on one GPU

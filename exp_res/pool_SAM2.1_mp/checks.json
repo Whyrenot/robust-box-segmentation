@@ -1,0 +1,84 @@
+{
+ "shards": 8,
+ "tf32": {
+  "matmul_after_load": false,
+  "cudnn": true,
+  "matmul_run": false
+ },
+ "scan": {
+  "scan_dir": "exp_res/steer_scan_SAM2.1",
+  "model": "SAM2.1",
+  "checkpoint": "/home/jovyan/shares/SR006.nfs2/pishugin/temp/rclicks/MODEL_CHECKPOINTS/SAM2.1/sam2.1_hiera_base_plus.pt",
+  "same_model": true,
+  "same_checkpoint": true,
+  "same_layout": true,
+  "same_split_A": true,
+  "folds": 5,
+  "seed": 0,
+  "vector_shape": [
+   9,
+   256
+  ],
+  "ok": true
+ },
+ "zero_dose": {
+  "forwards": 500,
+  "bit_exact": 500,
+  "failures": [],
+  "ok": true
+ },
+ "own_forward": {
+  "compared": 176,
+  "bit_exact": 176,
+  "failures": [],
+  "ok": true
+ },
+ "zero_dose_multi": {
+  "forwards": 500,
+  "bit_exact": 500,
+  "failures": [],
+  "ok": true
+ },
+ "public_api": {
+  "compared": 8800,
+  "max_abs_iou_diff": 0.0,
+  "where": [],
+  "n_over_1e-4": 0
+ },
+ "public_single": {
+  "compared": 8800,
+  "max_abs_iou_diff": 0.0004252791404724121,
+  "where": [],
+  "n_over_1e-3": 0
+ },
+ "repo_equivalence": {
+  "grad_mm0": {
+   "compared": 264,
+   "max_abs_iou_diff": 0.00526881217956543
+  },
+  "grad_mm1": {
+   "compared": 264,
+   "max_abs_iou_diff": 0.00010716915130615234
+  },
+  "bon_mm0": {
+   "compared": 264,
+   "max_abs_iou_diff": 6.973743438720703e-05
+  }
+ },
+ "groups": {
+  "images": 500,
+  "n_images_off": 0,
+  "n_images_not_12_13": 0,
+  "annotations_per_image": {
+   "49": 1,
+   "50": 499
+  },
+  "ok": true
+ },
+ "repro": {
+  "available": false
+ },
+ "repro_headsel": {
+  "available": false
+ }
+}

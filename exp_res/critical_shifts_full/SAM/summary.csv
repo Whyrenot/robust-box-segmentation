@@ -1,0 +1,11 @@
+dataset,images,tried,without_cases,skipped_by_comp_hw,selected,cases,short
+COCO,50,24,3,0,20,96,False
+Berkeley,50,24,3,0,20,100,False
+GrabCut,50,21,1,0,20,100,False
+DAVIS,50,30,9,0,20,100,False
+PASCAL,50,21,1,0,20,97,False
+ADE20K,50,30,17,0,13,65,True
+TETRIS,50,30,11,0,19,95,True
+ACDC,50,30,18,0,12,54,True
+BUID,50,30,30,0,0,0,True
+MedScribble,50,30,26,0,4,20,True

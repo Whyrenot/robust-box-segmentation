@@ -1,0 +1,163 @@
+{
+ "script": "build_candidate_pool.py",
+ "created": "2026-10-31 19:08",
+ "model_name": "SAM",
+ "checkpoint": "/home/jovyan/shares/SR006.nfs2/pishugin/temp/rclicks/MODEL_CHECKPOINTS/SAM/sam_vit_b_01ec64.pth",
+ "site": "L2.norm3",
+ "tokens": "all",
+ "alphas": [
+  1.0,
+  2.0,
+  3.0,
+  4.0,
+  6.0,
+  8.0,
+  12.0,
+  16.0,
+  24.0,
+  32.0
+ ],
+ "grad_checkpoints": [
+  0,
+  5,
+  10,
+  15,
+  20,
+  25,
+  30
+ ],
+ "layout": {
+  "family": "sam1",
+  "predictor": "SamPredictor",
+  "decoder": "MaskDecoder",
+  "prompt_encoder_path": "prompt_encoder",
+  "mask_decoder_path": "mask_decoder",
+  "frame": 1024.0,
+  "emb_hw": [
+   64,
+   64
+  ],
+  "low_res_hw": [
+   256,
+   256
+  ],
+  "depth": 2,
+  "n_tokens": 7,
+  "token_names": [
+   "iou",
+   "mask0",
+   "mask1",
+   "mask2",
+   "mask3",
+   "corner_tl",
+   "corner_br"
+  ],
+  "obj_score_token": false,
+  "n_mask_tokens": 4,
+  "n_sparse": 2,
+  "rows": {
+   "all": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "mask0": [
+    1
+   ],
+   "mask123": [
+    2,
+    3,
+    4
+   ],
+   "prompt": [
+    5,
+    6
+   ]
+  },
+  "dynamic_multimask_via_stability": false,
+  "stability_delta": NaN,
+  "stability_thresh": NaN,
+  "decoder_training": false,
+  "mask_threshold": 0.0,
+  "iou_prediction_use_sigmoid": false,
+  "use_high_res_features": false
+ },
+ "args": {
+  "model_name": "SAM",
+  "checkpoint_path": "/home/jovyan/shares/SR006.nfs2/pishugin/temp/rclicks/MODEL_CHECKPOINTS/SAM/sam_vit_b_01ec64.pth",
+  "model_type": "vit_b",
+  "root": "/home/jovyan/shares/SR006.nfs2/pishugin/user_study/FOR_TEST",
+  "use": "m",
+  "datasets": [
+   "Berkeley",
+   "GrabCut",
+   "DAVIS",
+   "PASCAL",
+   "ADE20K",
+   "TETRIS",
+   "ACDC",
+   "BUID",
+   "MedScribble"
+  ],
+  "scan_dir": "exp_res/steer_scan_SAM",
+  "site": "L2.norm3",
+  "alphas": [
+   1.0,
+   2.0,
+   3.0,
+   4.0,
+   6.0,
+   8.0,
+   12.0,
+   16.0,
+   24.0,
+   32.0
+  ],
+  "steps": 30,
+  "lr": 1.0,
+  "checkpoint_every": 5,
+  "Y": 16,
+  "sigma": 0.05,
+  "sigma_center": 0.03,
+  "perturb_mode": "size_center",
+  "bon_seed": 42,
+  "split_seed": 0,
+  "batch": 64,
+  "stride": 4,
+  "check_boxes": 3,
+  "log_alpha": 8.0,
+  "critical_shifts": "exp_res/critical_shifts_full/SAM/critical_shifts_all.json",
+  "reference_csv": "",
+  "repro_tol": 0.001,
+  "keep_tf32": false,
+  "limit_images": 0,
+  "shard": null,
+  "n_shards": 8,
+  "device": "cuda",
+  "out_dir": "exp_res/pool_SAM_cs/shard_0"
+ },
+ "boxes": 1454,
+ "pool_rows": 95964,
+ "candidates_per_box": 66.0,
+ "versions": {
+  "torch": "2.1.2+cu118",
+  "segment_anything": "installed",
+  "sam2": "installed"
+ },
+ "seconds": 46,
+ "shards": 8,
+ "seconds_per_shard": [
+  45,
+  44,
+  44,
+  46,
+  43,
+  42,
+  42,
+  42
+ ]
+}

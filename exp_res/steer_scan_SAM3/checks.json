@@ -1,0 +1,106 @@
+{
+ "zero_dose": {
+  "forwards": 215,
+  "bit_exact": 215,
+  "ok": true,
+  "failures": []
+ },
+ "own_forward": {
+  "compared": 8,
+  "bit_exact": 8,
+  "ok": true,
+  "failures": []
+ },
+ "public_api": {
+  "compared": 200,
+  "max_abs_iou_diff": 0.0,
+  "n_over_1e-4": 0,
+  "where": []
+ },
+ "public_single": {
+  "compared": 200,
+  "max_abs_iou_diff": 0.0062784552574157715,
+  "n_over_1e-3": 7,
+  "where": [
+   "COCO/COCO_MVal_airplane03_000000281693/mm0: 0.00628",
+   "COCO/COCO_MVal_airplane03_000000281693/mm1: 0.00628",
+   "GrabCut/GrabCut_106024/mm0: 0.0026",
+   "GrabCut/GrabCut_106024/mm1: 0.0026"
+  ]
+ },
+ "tf32": {
+  "matmul_after_load": true,
+  "cudnn": true,
+  "matmul_run": false
+ },
+ "split": {
+  "A": 25,
+  "B": 25,
+  "disjoint": true,
+  "ok": true
+ },
+ "graph": {
+  "fired": 86,
+  "undrawn": [],
+  "drawn_not_fired": [],
+  "ok": true
+ },
+ "repro_A": {
+  "available": true,
+  "column": "undefended_iou",
+  "boxes": 625,
+  "matched": 625,
+  "max_abs": 0.1327759027481079,
+  "n_over_tol": 60,
+  "frac_over_tol": 0.096,
+  "tol": 0.001,
+  "mean_ours": 0.8396745920181274,
+  "mean_ref": 0.8398463122932357,
+  "mean_tol": 0.002,
+  "max_frac": 0.2,
+  "ok": true
+ },
+ "vector_boxes": {
+  "used": 625,
+  "expected": 625,
+  "images": 25,
+  "ok": true
+ },
+ "vector_sha256": "956bc2b9b49e9b4579190a1dce368c46297cd582a4dc7ce70629b6396665e588",
+ "baseline_repeat": {
+  "images": 25,
+  "max_abs_iou_diff": 0.0
+ },
+ "groups": {
+  "images": 150,
+  "all_12_13": true,
+  "ok": true
+ },
+ "repro_mm0": {
+  "available": true,
+  "column": "undefended_iou",
+  "boxes": 3750,
+  "matched": 3750,
+  "max_abs": 0.7625091671943663,
+  "n_over_tol": 376,
+  "frac_over_tol": 0.10026666666666667,
+  "tol": 0.001,
+  "mean_ours": 0.864658534526825,
+  "mean_ref": 0.8644949584437813
+ },
+ "oracle_cut_prompt_tok": {
+  "max_abs_iou_vs_best": 0.0
+ },
+ "repro_mm1": {
+  "available": true,
+  "column": "headsel_iou",
+  "boxes": 3750,
+  "matched": 3750,
+  "max_abs": 0.7625091671943663,
+  "n_over_tol": 346,
+  "frac_over_tol": 0.09226666666666666,
+  "tol": 0.001,
+  "mean_ours": 0.864083468914032,
+  "mean_ref": 0.8642445149777372
+ }
+}

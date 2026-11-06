@@ -1,0 +1,60 @@
+{
+ "zero_dose": {
+  "forwards": 215,
+  "bit_exact": 215,
+  "ok": true,
+  "failures": []
+ },
+ "own_forward": {
+  "compared": 8,
+  "bit_exact": 8,
+  "ok": true,
+  "failures": []
+ },
+ "public_api": {
+  "compared": 200,
+  "max_abs_iou_diff": 0.0,
+  "n_over_1e-4": 0,
+  "where": []
+ },
+ "split": {
+  "A": 25,
+  "B": 25,
+  "disjoint": true,
+  "ok": true
+ },
+ "graph": {
+  "fired": 92,
+  "undrawn": [],
+  "drawn_not_fired": [],
+  "ok": true
+ },
+ "repro_A": {
+  "available": false
+ },
+ "vector_boxes": {
+  "used": 625,
+  "expected": 625,
+  "images": 25,
+  "ok": true
+ },
+ "vector_sha256": "99d08ea00f8e28195142e0d26aa4a27dff90444311b9d9e3e82effd8564e78f8",
+ "baseline_repeat": {
+  "images": 25,
+  "max_abs_iou_diff": 0.0
+ },
+ "groups": {
+  "images": 150,
+  "all_12_13": true,
+  "ok": true
+ },
+ "repro_mm0": {
+  "available": false
+ },
+ "oracle_cut_prompt_tok": {
+  "max_abs_iou_vs_best": 0.0
+ },
+ "repro_mm1": {
+  "available": false
+ }
+}

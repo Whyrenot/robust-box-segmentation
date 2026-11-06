@@ -1,0 +1,106 @@
+{
+ "shards": 8,
+ "tf32": {
+  "matmul_after_load": false,
+  "cudnn": true,
+  "matmul_run": false
+ },
+ "scan": {
+  "scan_dir": "exp_res/steer_scan_SAM",
+  "model": "SAM",
+  "checkpoint": "/home/jovyan/shares/SR006.nfs2/pishugin/temp/rclicks/MODEL_CHECKPOINTS/SAM/sam_vit_b_01ec64.pth",
+  "same_model": true,
+  "same_checkpoint": true,
+  "same_layout": true,
+  "same_split_A": true,
+  "folds": 5,
+  "seed": 0,
+  "vector_shape": [
+   7,
+   256
+  ],
+  "ok": true
+ },
+ "zero_dose": {
+  "forwards": 500,
+  "bit_exact": 500,
+  "failures": [],
+  "ok": true
+ },
+ "own_forward": {
+  "compared": 176,
+  "bit_exact": 176,
+  "failures": [],
+  "ok": true
+ },
+ "zero_dose_multi": {
+  "forwards": 500,
+  "bit_exact": 500,
+  "failures": [],
+  "ok": true
+ },
+ "public_api": {
+  "compared": 8800,
+  "max_abs_iou_diff": 0.0,
+  "where": [],
+  "n_over_1e-4": 0
+ },
+ "public_single": {
+  "compared": 8800,
+  "max_abs_iou_diff": 0.0008952617645263672,
+  "where": [],
+  "n_over_1e-3": 0
+ },
+ "repo_equivalence": {
+  "grad_mm0": {
+   "compared": 264,
+   "max_abs_iou_diff": 0.004403471946716309
+  },
+  "grad_mm1": {
+   "compared": 264,
+   "max_abs_iou_diff": 0.0006451606750488281
+  },
+  "bon_mm0": {
+   "compared": 264,
+   "max_abs_iou_diff": 0.00013828277587890625
+  }
+ },
+ "groups": {
+  "images": 500,
+  "n_images_off": 0,
+  "n_images_not_12_13": 0,
+  "annotations_per_image": {
+   "49": 1,
+   "50": 499
+  },
+  "ok": true
+ },
+ "repro": {
+  "available": true,
+  "column": "undefended_iou",
+  "boxes": 24999,
+  "matched": 12500,
+  "max_abs": 0.0008436932220459159,
+  "n_over_tol": 0,
+  "frac_over_tol": 0.0,
+  "tol": 0.001,
+  "mean_ours": 0.7297391959999999,
+  "mean_ref": 0.7297390219830805,
+  "max_abs_diff": 0.0008436932220459159,
+  "frac_over": 0.0
+ },
+ "repro_headsel": {
+  "available": true,
+  "column": "headsel_iou",
+  "boxes": 24999,
+  "matched": 12500,
+  "max_abs": 0.00042894153976436034,
+  "n_over_tol": 0,
+  "frac_over_tol": 0.0,
+  "tol": 0.001,
+  "mean_ours": 0.76168308296,
+  "mean_ref": 0.7616831269536826,
+  "max_abs_diff": 0.00042894153976436034,
+  "frac_over": 0.0
+ }
+}

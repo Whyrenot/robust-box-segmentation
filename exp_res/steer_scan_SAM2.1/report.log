@@ -1,0 +1,3 @@
+wrote exp_res/steer_scan_SAM2.1/steer_scan_report.html (0.41 MB), exp_res/steer_scan_SAM2.1/summary.md
+mm0: best site L2.norm3 (prompt, alpha 12), A gain +0.0546; COCO_A b50 +15.04%, COCO_B b50 +6.64%, Berkeley b50 +8.96%, GrabCut b50 +8.99%
+mm1: best site L2.norm3 (all, alpha 8), A gain +0.0539; COCO_A b50 +13.62%, COCO_B b50 +6.35%, Berkeley b50 +9.61%, GrabCut b50 +9.10%

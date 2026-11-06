@@ -1,0 +1,926 @@
+##### run_cs_all: CS_DIR=exp_res/critical_shifts_full MODELS=SAM SAM2.1 SAM3 GPUS=0 1 2 3 4 5 6 7 US_TAG=_mp TRANSFER_FROM=SAM3 SMOKE=0 Fri Oct 30 12:45:25 AM MSK 2026
+##### 1/4 candidate pools on the attacks Fri Oct 30 12:45:25 AM MSK 2026
+=== SAM pool (--use m, attacks of exp_res/critical_shifts_full) on GPUs 0 1 2 3 4 5 6 7 -> exp_res/pool_SAM_cs Fri Oct 30 12:45:25 AM MSK 2026
+SAM shard 0 FAILED (see exp_res/pool_SAM_cs/shard_0/run.log)
+SAM shard 1 FAILED (see exp_res/pool_SAM_cs/shard_1/run.log)
+SAM shard 2 FAILED (see exp_res/pool_SAM_cs/shard_2/run.log)
+SAM shard 3 FAILED (see exp_res/pool_SAM_cs/shard_3/run.log)
+SAM shard 4 FAILED (see exp_res/pool_SAM_cs/shard_4/run.log)
+SAM shard 5 FAILED (see exp_res/pool_SAM_cs/shard_5/run.log)
+SAM shard 6 FAILED (see exp_res/pool_SAM_cs/shard_6/run.log)
+SAM shard 7 FAILED (see exp_res/pool_SAM_cs/shard_7/run.log)
+=== SAM2.1 pool (--use m, attacks of exp_res/critical_shifts_full) on GPUs 0 1 2 3 4 5 6 7 -> exp_res/pool_SAM2.1_cs Fri Oct 30 12:45:26 AM MSK 2026
+SAM2.1 shard 0 FAILED (see exp_res/pool_SAM2.1_cs/shard_0/run.log)
+SAM2.1 shard 1 FAILED (see exp_res/pool_SAM2.1_cs/shard_1/run.log)
+SAM2.1 shard 2 FAILED (see exp_res/pool_SAM2.1_cs/shard_2/run.log)
+SAM2.1 shard 3 FAILED (see exp_res/pool_SAM2.1_cs/shard_3/run.log)
+SAM2.1 shard 4 FAILED (see exp_res/pool_SAM2.1_cs/shard_4/run.log)
+SAM2.1 shard 5 FAILED (see exp_res/pool_SAM2.1_cs/shard_5/run.log)
+SAM2.1 shard 6 FAILED (see exp_res/pool_SAM2.1_cs/shard_6/run.log)
+SAM2.1 shard 7 FAILED (see exp_res/pool_SAM2.1_cs/shard_7/run.log)
+=== SAM3 pool (--use m, attacks of exp_res/critical_shifts_full) on GPUs 0 1 2 3 4 5 6 7 -> exp_res/pool_SAM3_cs Fri Oct 30 12:45:26 AM MSK 2026
+SAM3 shard 0 FAILED (see exp_res/pool_SAM3_cs/shard_0/run.log)
+SAM3 shard 1 FAILED (see exp_res/pool_SAM3_cs/shard_1/run.log)
+SAM3 shard 2 FAILED (see exp_res/pool_SAM3_cs/shard_2/run.log)
+SAM3 shard 3 FAILED (see exp_res/pool_SAM3_cs/shard_3/run.log)
+SAM3 shard 4 FAILED (see exp_res/pool_SAM3_cs/shard_4/run.log)
+SAM3 shard 5 FAILED (see exp_res/pool_SAM3_cs/shard_5/run.log)
+SAM3 shard 6 FAILED (see exp_res/pool_SAM3_cs/shard_6/run.log)
+SAM3 shard 7 FAILED (see exp_res/pool_SAM3_cs/shard_7/run.log)
+=== done Fri Oct 30 12:45:26 AM MSK 2026, status 1
+##### 2/4 CatBoost trained on the attacks, and its transfer Fri Oct 30 12:45:26 AM MSK 2026
+SAM: no merged pool in exp_res/pool_SAM_cs
+SAM2.1: no merged pool in exp_res/pool_SAM2.1_cs
+SAM3: no merged pool in exp_res/pool_SAM3_cs
+transfer SAM3 -> SAM: need exp_res/cb_SAM3_cs/model_full.cbm and exp_res/pool_SAM_cs/pool.csv.gz
+transfer SAM3 -> SAM2.1: need exp_res/cb_SAM3_cs/model_full.cbm and exp_res/pool_SAM2.1_cs/pool.csv.gz
+=== done Fri Oct 30 12:45:26 AM MSK 2026, status 1
+##### 3/4 the user-study selectors on the attacks Fri Oct 30 12:45:26 AM MSK 2026
+SAM: no pool in exp_res/pool_SAM_cs
+SAM2.1: no pool in exp_res/pool_SAM2.1_cs
+SAM3: no pool in exp_res/pool_SAM3_cs
+##### 4/4 the analysis table Fri Oct 30 12:45:26 AM MSK 2026
+Traceback (most recent call last):
+  File "/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/build_paper_table.py", line 38, in <module>
+    import pandas as pd
+ModuleNotFoundError: No module named 'pandas'
+##### done Fri Oct 30 12:45:26 AM MSK 2026, status 1 (log: exp_res/paper_cs.log)
+##### run_cs_all: CS_DIR=exp_res/critical_shifts_full MODELS=SAM SAM2.1 SAM3 GPUS=0 1 2 3 4 5 6 7 US_TAG=_mp TRANSFER_FROM=SAM3 SMOKE=0 Fri Oct 30 12:45:51 AM MSK 2026
+##### 1/4 candidate pools on the attacks Fri Oct 30 12:45:51 AM MSK 2026
+=== SAM pool (--use m, attacks of exp_res/critical_shifts_full) on GPUs 0 1 2 3 4 5 6 7 -> exp_res/pool_SAM_cs Fri Oct 30 12:45:51 AM MSK 2026
+=== SAM merge Fri Oct 30 12:46:46 AM MSK 2026
+critical shifts, single output here vs the JSON: bad: max |d| 0.001, >0.01 0.0%, >0.1 0.0%, mean 0.0804 vs 0.0803; best: max |d| 0.007, >0.01 0.0%, >0.1 0.0%, mean 0.9355 vs 0.9355
+method                      all  bottom50    top50   % to undef (all / b50 / t50)
+undef                    0.5080    0.0804   0.9355   +0.00 / +0.00 / +0.00
+hsel                     0.6985    0.6361   0.7609   +37.51 / +691.38 / -18.67
+grad_mm0                 0.8229    0.7242   0.9215   +62.00 / +801.00 / -1.50
+grad_mm1                 0.7871    0.7227   0.8514   +54.94 / +799.05 / -8.99
+bon_mm0                  0.8486    0.7878   0.9094   +67.05 / +880.02 / -2.80
+bon_mm1                  0.7954    0.7642   0.8267   +56.59 / +850.67 / -11.63
+steer_mm0_a1             0.7183    0.5004   0.9363   +41.41 / +522.51 / +0.08
+steer_mm0_a2             0.8082    0.6818   0.9347   +59.12 / +748.25 / -0.09
+steer_mm0_a3             0.8428    0.7562   0.9295   +65.93 / +840.81 / -0.65
+steer_mm0_a4             0.8552    0.7931   0.9174   +68.37 / +886.66 / -1.94
+steer_mm0_a6             0.8627    0.8135   0.9118   +69.83 / +912.04 / -2.54
+steer_mm0_a8             0.8631    0.8214   0.9047   +69.91 / +921.90 / -3.29
+steer_mm0_a12            0.8572    0.8231   0.8914   +68.76 / +923.96 / -4.72
+steer_mm0_a16            0.8504    0.8229   0.8778   +67.41 / +923.78 / -6.17
+steer_mm0_a24            0.8253    0.8045   0.8461   +62.47 / +900.84 / -9.56
+steer_mm0_a32            0.7585    0.7446   0.7725   +49.33 / +826.28 / -17.42
+steer_mm1_a1             0.7007    0.6292   0.7723   +37.95 / +682.70 / -17.45
+steer_mm1_a2             0.7071    0.6197   0.7945   +39.20 / +670.98 / -15.08
+steer_mm1_a3             0.7215    0.6379   0.8050   +42.04 / +693.64 / -13.95
+steer_mm1_a4             0.7340    0.6632   0.8049   +44.50 / +725.04 / -13.97
+steer_mm1_a6             0.7604    0.6995   0.8213   +49.70 / +770.27 / -12.21
+steer_mm1_a8             0.7833    0.7404   0.8263   +54.21 / +821.05 / -11.68
+steer_mm1_a12            0.8031    0.7743   0.8320   +58.11 / +863.26 / -11.07
+steer_mm1_a16            0.8207    0.7955   0.8458   +61.56 / +889.70 / -9.59
+steer_mm1_a24            0.8147    0.7970   0.8323   +60.38 / +891.49 / -11.03
+steer_mm1_a32            0.7822    0.7672   0.7972   +53.98 / +854.40 / -14.79
+oracle                   0.9415    0.9369   0.9461   +85.35 / +1065.56 / +1.13
+merged 8 shards -> exp_res/pool_SAM_cs: 1454 boxes, 95964 candidates; zero dose 148/148 ok True, own forward ok True; vs repo: grad_mm0 0.0019 (203), grad_mm1 0.00569 (203), bon_mm0 0.000202 (203); groups off 0
+=== SAM2.1 pool (--use m, attacks of exp_res/critical_shifts_full) on GPUs 0 1 2 3 4 5 6 7 -> exp_res/pool_SAM2.1_cs Fri Oct 30 12:46:58 AM MSK 2026
+=== SAM2.1 merge Fri Oct 30 12:48:03 AM MSK 2026
+critical shifts, single output here vs the JSON: bad: max |d| 0.711, >0.01 0.1%, >0.1 0.1%, mean 0.0739 vs 0.0729; best: max |d| 0.009, >0.01 0.0%, >0.1 0.0%, mean 0.9415 vs 0.9415
+method                      all  bottom50    top50   % to undef (all / b50 / t50)
+undef                    0.5077    0.0739   0.9415   +0.00 / +0.00 / +0.00
+hsel                     0.5294    0.1959   0.8629   +4.28 / +165.19 / -8.35
+grad_mm0                 0.6240    0.3237   0.9244   +22.92 / +338.12 / -1.82
+grad_mm1                 0.6102    0.3309   0.8895   +20.20 / +347.94 / -5.52
+bon_mm0                  0.8429    0.7755   0.9102   +66.02 / +949.73 / -3.32
+bon_mm1                  0.8230    0.7764   0.8696   +62.11 / +950.86 / -7.63
+steer_mm0_a1             0.8033    0.6900   0.9165   +58.22 / +834.02 / -2.66
+steer_mm0_a2             0.8593    0.8036   0.9151   +69.26 / +987.72 / -2.81
+steer_mm0_a3             0.8699    0.8275   0.9123   +71.35 / +1020.05 / -3.10
+steer_mm0_a4             0.8720    0.8400   0.9039   +71.75 / +1037.00 / -3.99
+steer_mm0_a6             0.8737    0.8476   0.8999   +72.10 / +1047.32 / -4.42
+steer_mm0_a8             0.8728    0.8489   0.8968   +71.92 / +1049.04 / -4.75
+steer_mm0_a12            0.8611    0.8426   0.8796   +69.62 / +1040.54 / -6.57
+steer_mm0_a16            0.8453    0.8336   0.8569   +66.50 / +1028.39 / -8.98
+steer_mm0_a24            0.7494    0.7431   0.7557   +47.61 / +905.85 / -19.73
+steer_mm0_a32            0.5282    0.5340   0.5224   +4.04 / +622.79 / -44.51
+steer_mm1_a1             0.7762    0.6836   0.8687   +52.89 / +825.36 / -7.73
+steer_mm1_a2             0.8307    0.7859   0.8755   +63.63 / +963.81 / -7.01
+steer_mm1_a3             0.8446    0.8123   0.8769   +66.36 / +999.50 / -6.86
+steer_mm1_a4             0.8517    0.8233   0.8802   +67.77 / +1014.46 / -6.51
+steer_mm1_a6             0.8580    0.8370   0.8789   +69.00 / +1033.00 / -6.65
+steer_mm1_a8             0.8571    0.8416   0.8726   +68.83 / +1039.15 / -7.31
+steer_mm1_a12            0.8485    0.8382   0.8588   +67.13 / +1034.56 / -8.78
+steer_mm1_a16            0.8336    0.8255   0.8417   +64.20 / +1017.41 / -10.60
+steer_mm1_a24            0.7351    0.7316   0.7385   +44.79 / +890.25 / -21.56
+steer_mm1_a32            0.5197    0.5271   0.5123   +2.36 / +613.44 / -45.59
+oracle                   0.9463    0.9421   0.9506   +86.40 / +1175.15 / +0.97
+merged 8 shards -> exp_res/pool_SAM2.1_cs: 1400 boxes, 92400 candidates; zero dose 142/142 ok True, own forward ok True; vs repo: grad_mm0 0.72 (196), grad_mm1 0.00221 (196), bon_mm0 1.93e-05 (196); groups off 0
+=== SAM3 pool (--use m, attacks of exp_res/critical_shifts_full) on GPUs 0 1 2 3 4 5 6 7 -> exp_res/pool_SAM3_cs Fri Oct 30 12:48:14 AM MSK 2026
+=== SAM3 merge Fri Oct 30 12:49:31 AM MSK 2026
+critical shifts, single output here vs the JSON: bad: max |d| 0.975, >0.01 13.8%, >0.1 8.2%, mean 0.1135 vs 0.0467; best: max |d| 0.838, >0.01 2.4%, >0.1 1.1%, mean 0.9368 vs 0.9406
+method                      all  bottom50    top50   % to undef (all / b50 / t50)
+undef                    0.5251    0.1135   0.9368   +0.00 / +0.00 / +0.00
+hsel                     0.5677    0.2168   0.9187   +8.11 / +90.99 / -1.93
+grad_mm0                 0.6560    0.3879   0.9241   +24.92 / +241.80 / -1.35
+grad_mm1                 0.6604    0.3967   0.9240   +25.76 / +249.58 / -1.36
+bon_mm0                  0.8296    0.7603   0.8989   +57.98 / +569.98 / -4.04
+bon_mm1                  0.8302    0.7607   0.8997   +58.10 / +570.30 / -3.96
+steer_mm0_a1             0.7814    0.6306   0.9321   +48.80 / +455.69 / -0.50
+steer_mm0_a2             0.8349    0.7419   0.9279   +58.99 / +553.72 / -0.94
+steer_mm0_a3             0.8520    0.7794   0.9245   +62.24 / +586.78 / -1.31
+steer_mm0_a4             0.8618    0.8041   0.9196   +64.12 / +608.55 / -1.84
+steer_mm0_a6             0.8665    0.8208   0.9122   +65.01 / +623.24 / -2.62
+steer_mm0_a8             0.8627    0.8252   0.9003   +64.29 / +627.13 / -3.89
+steer_mm0_a12            0.8387    0.8069   0.8706   +59.72 / +610.98 / -7.06
+steer_mm0_a16            0.7998    0.7694   0.8302   +52.30 / +577.95 / -11.38
+steer_mm0_a24            0.6500    0.6379   0.6622   +23.79 / +462.05 / -29.31
+steer_mm0_a32            0.4236    0.4264   0.4208   -19.34 / +275.72 / -55.08
+steer_mm1_a1             0.7854    0.6512   0.9195   +49.56 / +473.82 / -1.84
+steer_mm1_a2             0.8338    0.7486   0.9190   +58.78 / +559.60 / -1.89
+steer_mm1_a3             0.8505    0.7850   0.9159   +61.96 / +591.73 / -2.23
+steer_mm1_a4             0.8570    0.8043   0.9098   +63.21 / +608.68 / -2.88
+steer_mm1_a6             0.8616    0.8206   0.9026   +64.08 / +623.07 / -3.65
+steer_mm1_a8             0.8579    0.8235   0.8924   +63.38 / +625.63 / -4.74
+steer_mm1_a12            0.8328    0.8073   0.8583   +58.58 / +611.33 / -8.38
+steer_mm1_a16            0.7948    0.7680   0.8215   +51.35 / +576.75 / -12.30
+steer_mm1_a24            0.6472    0.6361   0.6584   +23.25 / +460.46 / -29.72
+steer_mm1_a32            0.4221    0.4253   0.4188   -19.63 / +274.79 / -55.29
+oracle                   0.9394    0.9309   0.9479   +78.89 / +720.24 / +1.19
+merged 8 shards -> exp_res/pool_SAM3_cs: 1494 boxes, 98604 candidates; zero dose 154/154 ok True, own forward ok True; vs repo: grad_mm0 0.985 (210), grad_mm1 0.992 (210), bon_mm0 0.0545 (210); groups off 0
+=== done Fri Oct 30 12:49:42 AM MSK 2026, status 0
+##### 2/4 CatBoost trained on the attacks, and its transfer Fri Oct 30 12:49:42 AM MSK 2026
+=== SAM CatBoost exp_res/pool_SAM_cs -> exp_res/cb_SAM_cs Fri Oct 30 12:49:42 AM MSK 2026
+catboost 1.2.10, GPU, 1 GPU(s) visible, devices 0
+loaded exp_res/pool_SAM_cs: 95964 candidates, 1454 boxes, 148 images (1s)
+features: 282 (54 base, 44 pool-relative sources, categorical ['c_kind']); missing here: 0 (1s)
+/home/jovyan/.mlspace/envs/pishugin-breps/lib/python3.10/site-packages/sklearn/model_selection/_split.py:811: UserWarning: The least populated class in y has only 4 members, which is less than n_splits=5.
+  warnings.warn(
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Groupwise loss function. OneHotMaxSize set to 10
+0:	total: 14.8ms	remaining: 11.8s
+100:	total: 459ms	remaining: 3.18s
+200:	total: 903ms	remaining: 2.69s
+300:	total: 1.35s	remaining: 2.23s
+400:	total: 1.79s	remaining: 1.78s
+500:	total: 2.23s	remaining: 1.33s
+600:	total: 2.68s	remaining: 886ms
+700:	total: 3.12s	remaining: 441ms
+799:	total: 3.57s	remaining: 0us
+fold 0: train 66660 / test 16632 candidates, 26 test images (4s)
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Groupwise loss function. OneHotMaxSize set to 10
+0:	total: 5.02ms	remaining: 4.01s
+100:	total: 450ms	remaining: 3.11s
+200:	total: 891ms	remaining: 2.66s
+300:	total: 1.33s	remaining: 2.21s
+400:	total: 1.77s	remaining: 1.77s
+500:	total: 2.22s	remaining: 1.32s
+600:	total: 2.66s	remaining: 881ms
+700:	total: 3.1s	remaining: 438ms
+799:	total: 3.54s	remaining: 0us
+fold 1: train 66528 / test 16764 candidates, 26 test images (5s)
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Groupwise loss function. OneHotMaxSize set to 10
+0:	total: 4.98ms	remaining: 3.98s
+100:	total: 449ms	remaining: 3.11s
+200:	total: 892ms	remaining: 2.66s
+300:	total: 1.33s	remaining: 2.21s
+400:	total: 1.78s	remaining: 1.77s
+500:	total: 2.22s	remaining: 1.33s
+600:	total: 2.67s	remaining: 883ms
+700:	total: 3.11s	remaining: 439ms
+799:	total: 3.55s	remaining: 0us
+fold 2: train 66396 / test 16896 candidates, 26 test images (5s)
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Groupwise loss function. OneHotMaxSize set to 10
+0:	total: 5.03ms	remaining: 4.02s
+100:	total: 450ms	remaining: 3.12s
+200:	total: 894ms	remaining: 2.66s
+300:	total: 1.34s	remaining: 2.22s
+400:	total: 1.79s	remaining: 1.78s
+500:	total: 2.24s	remaining: 1.33s
+600:	total: 2.68s	remaining: 888ms
+700:	total: 3.11s	remaining: 440ms
+799:	total: 3.54s	remaining: 0us
+fold 3: train 66792 / test 16500 candidates, 25 test images (5s)
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Groupwise loss function. OneHotMaxSize set to 10
+0:	total: 4.93ms	remaining: 3.94s
+100:	total: 450ms	remaining: 3.12s
+200:	total: 893ms	remaining: 2.66s
+300:	total: 1.35s	remaining: 2.24s
+400:	total: 1.8s	remaining: 1.79s
+500:	total: 2.26s	remaining: 1.35s
+600:	total: 2.71s	remaining: 898ms
+700:	total: 3.17s	remaining: 447ms
+799:	total: 3.62s	remaining: 0us
+fold 4: train 66792 / test 16500 candidates, 25 test images (5s)
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Groupwise loss function. OneHotMaxSize set to 10
+0:	total: 5.66ms	remaining: 4.53s
+100:	total: 465ms	remaining: 3.22s
+200:	total: 924ms	remaining: 2.75s
+300:	total: 1.38s	remaining: 2.29s
+400:	total: 1.85s	remaining: 1.84s
+500:	total: 2.3s	remaining: 1.37s
+600:	total: 2.75s	remaining: 913ms
+700:	total: 3.21s	remaining: 453ms
+799:	total: 3.66s	remaining: 0us
+full model on 128 images (5s)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+done in 0.5 min -> exp_res/cb_SAM_cs
+  natural, bottom50, % to undef: hsel +735.03, grad_mm0 +859.38, grad_mm1 +889.07, bon_mm0 +952.19, bon_mm1 +936.53, steer_mm0 +1021.00, steer_mm1 +836.09, argmax_pred +920.55, catboost +1090.31, oracle +1153.31
+  medical, bottom50, % to undef: hsel +3116.73, grad_mm0 +2151.07, grad_mm1 +3202.60, bon_mm0 +3197.65, bon_mm1 +4256.63, steer_mm0 +1552.46, steer_mm1 +2878.23, argmax_pred +3816.72, catboost +3611.25, oracle +4543.53
+  all subsets, bottom50, % to undef: hsel +1330.45, grad_mm0 +1182.31, grad_mm1 +1467.45, bon_mm0 +1513.56, bon_mm1 +1766.55, steer_mm0 +1153.86, steer_mm1 +1346.63, argmax_pred +1644.59, catboost +1720.54, oracle +2000.86
+  kind bad, all subsets, all boxes (631), % to undef: catboost +1720.54, oracle +2000.86
+  kind best, all subsets, all boxes (631), % to undef: catboost -1.15, oracle +1.15
+=== SAM2.1 CatBoost exp_res/pool_SAM2.1_cs -> exp_res/cb_SAM2.1_cs Fri Oct 30 12:50:15 AM MSK 2026
+catboost 1.2.10, GPU, 1 GPU(s) visible, devices 0
+loaded exp_res/pool_SAM2.1_cs: 92400 candidates, 1400 boxes, 142 images (1s)
+features: 282 (54 base, 44 pool-relative sources, categorical ['c_kind']); missing here: 0 (1s)
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Groupwise loss function. OneHotMaxSize set to 10
+0:	total: 30.9ms	remaining: 24.7s
+100:	total: 489ms	remaining: 3.38s
+200:	total: 943ms	remaining: 2.81s
+300:	total: 1.39s	remaining: 2.3s
+400:	total: 1.83s	remaining: 1.82s
+500:	total: 2.27s	remaining: 1.35s
+600:	total: 2.71s	remaining: 898ms
+700:	total: 3.15s	remaining: 446ms
+799:	total: 3.59s	remaining: 0us
+fold 0: train 62700 / test 16500 candidates, 25 test images (4s)
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Groupwise loss function. OneHotMaxSize set to 10
+0:	total: 4.95ms	remaining: 3.95s
+100:	total: 445ms	remaining: 3.08s
+200:	total: 881ms	remaining: 2.62s
+300:	total: 1.31s	remaining: 2.18s
+400:	total: 1.75s	remaining: 1.74s
+500:	total: 2.17s	remaining: 1.3s
+600:	total: 2.6s	remaining: 862ms
+700:	total: 3.04s	remaining: 429ms
+799:	total: 3.46s	remaining: 0us
+fold 1: train 63756 / test 15444 candidates, 25 test images (4s)
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Groupwise loss function. OneHotMaxSize set to 10
+0:	total: 5.05ms	remaining: 4.04s
+100:	total: 435ms	remaining: 3.01s
+200:	total: 863ms	remaining: 2.57s
+300:	total: 1.29s	remaining: 2.14s
+400:	total: 1.72s	remaining: 1.71s
+500:	total: 2.15s	remaining: 1.28s
+600:	total: 2.58s	remaining: 854ms
+700:	total: 3.01s	remaining: 425ms
+799:	total: 3.43s	remaining: 0us
+fold 2: train 63624 / test 15576 candidates, 24 test images (4s)
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Groupwise loss function. OneHotMaxSize set to 10
+0:	total: 5.12ms	remaining: 4.09s
+100:	total: 456ms	remaining: 3.16s
+200:	total: 907ms	remaining: 2.7s
+300:	total: 1.36s	remaining: 2.25s
+400:	total: 1.81s	remaining: 1.8s
+500:	total: 2.26s	remaining: 1.35s
+600:	total: 2.71s	remaining: 898ms
+700:	total: 3.16s	remaining: 447ms
+799:	total: 3.61s	remaining: 0us
+fold 3: train 63360 / test 15840 candidates, 24 test images (5s)
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Groupwise loss function. OneHotMaxSize set to 10
+0:	total: 5.18ms	remaining: 4.14s
+100:	total: 459ms	remaining: 3.17s
+200:	total: 910ms	remaining: 2.71s
+300:	total: 1.36s	remaining: 2.26s
+400:	total: 1.81s	remaining: 1.8s
+500:	total: 2.26s	remaining: 1.35s
+600:	total: 2.71s	remaining: 899ms
+700:	total: 3.16s	remaining: 447ms
+799:	total: 3.61s	remaining: 0us
+fold 4: train 63360 / test 15840 candidates, 24 test images (5s)
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Groupwise loss function. OneHotMaxSize set to 10
+0:	total: 5.17ms	remaining: 4.13s
+100:	total: 446ms	remaining: 3.09s
+200:	total: 885ms	remaining: 2.64s
+300:	total: 1.32s	remaining: 2.19s
+400:	total: 1.76s	remaining: 1.75s
+500:	total: 2.2s	remaining: 1.31s
+600:	total: 2.64s	remaining: 874ms
+700:	total: 3.08s	remaining: 435ms
+799:	total: 3.52s	remaining: 0us
+full model on 122 images (5s)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/.mlspace/envs/pishugin-breps/lib/python3.10/site-packages/numpy/lib/function_base.py:4527: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = subtract(b, a)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/.mlspace/envs/pishugin-breps/lib/python3.10/site-packages/numpy/lib/function_base.py:4527: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = subtract(b, a)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/.mlspace/envs/pishugin-breps/lib/python3.10/site-packages/numpy/lib/function_base.py:4527: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = subtract(b, a)
+done in 0.5 min -> exp_res/cb_SAM2.1_cs
+  natural, bottom50, % to undef: hsel +186.85, grad_mm0 +353.86, grad_mm1 +366.43, bon_mm0 +1038.10, bon_mm1 +1035.58, steer_mm0 +1160.30, steer_mm1 +1146.81, argmax_pred +1154.27, catboost +1240.43, oracle +1277.92
+  medical, bottom50, % to undef: hsel +2654.81, grad_mm0 +1561.74, grad_mm1 +1830.82, bon_mm0 +2455.36, bon_mm1 +2183.44, steer_mm0 +1167.93, steer_mm1 +1758.29, argmax_pred +1357.56, catboost +1934.15, oracle +5204.87
+  all subsets, bottom50, % to undef: hsel +803.84, grad_mm0 +655.83, grad_mm1 +732.53, bon_mm0 +1392.42, bon_mm1 +1322.54, steer_mm0 +1162.21, steer_mm1 +1299.68, argmax_pred +1205.10, catboost +1413.86, oracle +2259.65
+  kind bad, all subsets, all boxes (600), % to undef: catboost +1413.86, oracle +2259.65
+  kind best, all subsets, all boxes (600), % to undef: catboost -3.35, oracle +1.35
+=== SAM3 CatBoost exp_res/pool_SAM3_cs -> exp_res/cb_SAM3_cs Fri Oct 30 12:50:47 AM MSK 2026
+catboost 1.2.10, GPU, 1 GPU(s) visible, devices 0
+loaded exp_res/pool_SAM3_cs: 98604 candidates, 1494 boxes, 154 images (1s)
+features: 282 (54 base, 44 pool-relative sources, categorical ['c_kind']); missing here: 0 (1s)
+/home/jovyan/.mlspace/envs/pishugin-breps/lib/python3.10/site-packages/sklearn/model_selection/_split.py:811: UserWarning: The least populated class in y has only 1 members, which is less than n_splits=5.
+  warnings.warn(
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Groupwise loss function. OneHotMaxSize set to 10
+0:	total: 15.4ms	remaining: 12.3s
+100:	total: 490ms	remaining: 3.39s
+200:	total: 954ms	remaining: 2.84s
+300:	total: 1.41s	remaining: 2.34s
+400:	total: 1.87s	remaining: 1.86s
+500:	total: 2.33s	remaining: 1.39s
+600:	total: 2.79s	remaining: 924ms
+700:	total: 3.25s	remaining: 459ms
+799:	total: 3.7s	remaining: 0us
+fold 0: train 67584 / test 17820 candidates, 27 test images (4s)
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Groupwise loss function. OneHotMaxSize set to 10
+0:	total: 5.29ms	remaining: 4.22s
+100:	total: 466ms	remaining: 3.22s
+200:	total: 926ms	remaining: 2.76s
+300:	total: 1.37s	remaining: 2.28s
+400:	total: 1.81s	remaining: 1.8s
+500:	total: 2.24s	remaining: 1.34s
+600:	total: 2.67s	remaining: 885ms
+700:	total: 3.1s	remaining: 439ms
+799:	total: 3.53s	remaining: 0us
+fold 1: train 69036 / test 16368 candidates, 27 test images (5s)
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Groupwise loss function. OneHotMaxSize set to 10
+0:	total: 5.04ms	remaining: 4.03s
+100:	total: 436ms	remaining: 3.02s
+200:	total: 867ms	remaining: 2.58s
+300:	total: 1.3s	remaining: 2.16s
+400:	total: 1.73s	remaining: 1.73s
+500:	total: 2.17s	remaining: 1.29s
+600:	total: 2.6s	remaining: 860ms
+700:	total: 3.03s	remaining: 428ms
+799:	total: 3.46s	remaining: 0us
+fold 2: train 67716 / test 17688 candidates, 27 test images (4s)
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Groupwise loss function. OneHotMaxSize set to 10
+0:	total: 4.95ms	remaining: 3.95s
+100:	total: 436ms	remaining: 3.02s
+200:	total: 866ms	remaining: 2.58s
+300:	total: 1.3s	remaining: 2.15s
+400:	total: 1.73s	remaining: 1.72s
+500:	total: 2.16s	remaining: 1.29s
+600:	total: 2.59s	remaining: 858ms
+700:	total: 3.02s	remaining: 427ms
+799:	total: 3.45s	remaining: 0us
+fold 3: train 67848 / test 17556 candidates, 27 test images (4s)
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Groupwise loss function. OneHotMaxSize set to 10
+0:	total: 4.96ms	remaining: 3.96s
+100:	total: 434ms	remaining: 3s
+200:	total: 858ms	remaining: 2.56s
+300:	total: 1.28s	remaining: 2.13s
+400:	total: 1.71s	remaining: 1.71s
+500:	total: 2.14s	remaining: 1.28s
+600:	total: 2.56s	remaining: 850ms
+700:	total: 2.99s	remaining: 422ms
+799:	total: 3.41s	remaining: 0us
+fold 4: train 69432 / test 15972 candidates, 26 test images (4s)
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Groupwise loss function. OneHotMaxSize set to 10
+0:	total: 5.6ms	remaining: 4.47s
+100:	total: 447ms	remaining: 3.09s
+200:	total: 889ms	remaining: 2.65s
+300:	total: 1.33s	remaining: 2.21s
+400:	total: 1.77s	remaining: 1.76s
+500:	total: 2.21s	remaining: 1.32s
+600:	total: 2.65s	remaining: 878ms
+700:	total: 3.09s	remaining: 436ms
+799:	total: 3.52s	remaining: 0us
+full model on 134 images (4s)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+done in 0.5 min -> exp_res/cb_SAM3_cs
+  natural, bottom50, % to undef: hsel +56.75, grad_mm0 +225.89, grad_mm1 +230.05, bon_mm0 +539.14, bon_mm1 +538.93, steer_mm0 +593.39, steer_mm1 +584.63, argmax_pred +567.87, catboost +633.26, oracle +679.90
+  medical, bottom50, % to undef: hsel +221.53, grad_mm0 +263.15, grad_mm1 +279.32, bon_mm0 +891.29, bon_mm1 +892.16, steer_mm0 +1296.20, steer_mm1 +1255.58, argmax_pred +1309.38, catboost +1282.71, oracle +1384.51
+  all subsets, bottom50, % to undef: hsel +111.67, grad_mm0 +238.31, grad_mm1 +246.47, bon_mm0 +656.52, bon_mm1 +656.67, steer_mm0 +827.66, steer_mm1 +808.28, argmax_pred +815.04, catboost +849.75, oracle +914.77
+  kind bad, all subsets, all boxes (647), % to undef: catboost +849.75, oracle +914.77
+  kind best, all subsets, all boxes (647), % to undef: catboost -1.24, oracle +1.88
+=== transfer SAM3 -> SAM exp_res/pool_SAM_cs -> exp_res/cb_SAM3_on_SAM_cs Fri Oct 30 12:51:19 AM MSK 2026
+catboost 1.2.10, GPU, 1 GPU(s) visible, devices 0
+loaded exp_res/pool_SAM_cs: 95964 candidates, 1454 boxes, 148 images (1s)
+features: 282 (54 base, 44 pool-relative sources, categorical ['c_kind']); missing here: 0 (1s)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+done in 0.1 min -> exp_res/cb_SAM3_on_SAM_cs
+  natural, bottom50, % to undef: hsel +735.03, grad_mm0 +859.38, grad_mm1 +889.07, bon_mm0 +952.19, bon_mm1 +936.53, steer_mm0 +1021.00, steer_mm1 +836.09, argmax_pred +920.55, catboost +1066.56, oracle +1153.31
+  medical, bottom50, % to undef: hsel +3116.73, grad_mm0 +2151.07, grad_mm1 +3202.60, bon_mm0 +3197.65, bon_mm1 +4256.63, steer_mm0 +1552.46, steer_mm1 +2878.23, argmax_pred +3816.72, catboost +4250.57, oracle +4543.53
+  all subsets, bottom50, % to undef: hsel +1330.45, grad_mm0 +1182.31, grad_mm1 +1467.45, bon_mm0 +1513.56, bon_mm1 +1766.55, steer_mm0 +1153.86, steer_mm1 +1346.63, argmax_pred +1644.59, catboost +1862.57, oracle +2000.86
+  kind bad, all subsets, all boxes (631), % to undef: catboost +1862.57, oracle +2000.86
+  kind best, all subsets, all boxes (631), % to undef: catboost -2.33, oracle +1.15
+=== transfer SAM3 -> SAM2.1 exp_res/pool_SAM2.1_cs -> exp_res/cb_SAM3_on_SAM2.1_cs Fri Oct 30 12:51:23 AM MSK 2026
+catboost 1.2.10, GPU, 1 GPU(s) visible, devices 0
+loaded exp_res/pool_SAM2.1_cs: 92400 candidates, 1400 boxes, 142 images (1s)
+features: 282 (54 base, 44 pool-relative sources, categorical ['c_kind']); missing here: 0 (1s)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/.mlspace/envs/pishugin-breps/lib/python3.10/site-packages/numpy/lib/function_base.py:4527: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = subtract(b, a)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/.mlspace/envs/pishugin-breps/lib/python3.10/site-packages/numpy/lib/function_base.py:4527: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = subtract(b, a)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/.mlspace/envs/pishugin-breps/lib/python3.10/site-packages/numpy/lib/function_base.py:4527: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = subtract(b, a)
+done in 0.1 min -> exp_res/cb_SAM3_on_SAM2.1_cs
+  natural, bottom50, % to undef: hsel +186.85, grad_mm0 +353.86, grad_mm1 +366.43, bon_mm0 +1038.10, bon_mm1 +1035.58, steer_mm0 +1160.30, steer_mm1 +1146.81, argmax_pred +1154.27, catboost +1238.35, oracle +1277.92
+  medical, bottom50, % to undef: hsel +2654.81, grad_mm0 +1561.74, grad_mm1 +1830.82, bon_mm0 +2455.36, bon_mm1 +2183.44, steer_mm0 +1167.93, steer_mm1 +1758.29, argmax_pred +1357.56, catboost +2714.66, oracle +5204.87
+  all subsets, bottom50, % to undef: hsel +803.84, grad_mm0 +655.83, grad_mm1 +732.53, bon_mm0 +1392.42, bon_mm1 +1322.54, steer_mm0 +1162.21, steer_mm1 +1299.68, argmax_pred +1205.10, catboost +1607.43, oracle +2259.65
+  kind bad, all subsets, all boxes (600), % to undef: catboost +1607.43, oracle +2259.65
+  kind best, all subsets, all boxes (600), % to undef: catboost -3.25, oracle +1.35
+=== done Fri Oct 30 12:51:28 AM MSK 2026, status 0
+##### 3/4 the user-study selectors on the attacks Fri Oct 30 12:51:28 AM MSK 2026
+=== user-study selector of SAM -> attacks of SAM -> exp_res/cb_SAM_mp_on_cs Fri Oct 30 12:51:28 AM MSK 2026
+catboost 1.2.10, GPU, 1 GPU(s) visible, devices 0
+loaded exp_res/pool_SAM_cs: 95964 candidates, 1454 boxes, 148 images (1s)
+features: 282 (54 base, 44 pool-relative sources, categorical ['c_kind']); missing here: 0 (1s)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+done in 0.1 min -> exp_res/cb_SAM_mp_on_cs
+  natural, bottom50, % to undef: hsel +735.03, grad_mm0 +859.38, grad_mm1 +889.07, bon_mm0 +952.19, bon_mm1 +936.53, steer_mm0 +1021.00, steer_mm1 +836.09, argmax_pred +920.55, catboost +1080.61, oracle +1153.31
+  medical, bottom50, % to undef: hsel +3116.73, grad_mm0 +2151.07, grad_mm1 +3202.60, bon_mm0 +3197.65, bon_mm1 +4256.63, steer_mm0 +1552.46, steer_mm1 +2878.23, argmax_pred +3816.72, catboost +4085.72, oracle +4543.53
+  all subsets, bottom50, % to undef: hsel +1330.45, grad_mm0 +1182.31, grad_mm1 +1467.45, bon_mm0 +1513.56, bon_mm1 +1766.55, steer_mm0 +1153.86, steer_mm1 +1346.63, argmax_pred +1644.59, catboost +1831.88, oracle +2000.86
+  kind bad, all subsets, all boxes (631), % to undef: catboost +1831.88, oracle +2000.86
+  kind best, all subsets, all boxes (631), % to undef: catboost -7.16, oracle +1.15
+=== user-study selector of SAM3 -> attacks of SAM -> exp_res/cb_SAM3_mp_on_SAM_cs Fri Oct 30 12:51:32 AM MSK 2026
+catboost 1.2.10, GPU, 1 GPU(s) visible, devices 0
+loaded exp_res/pool_SAM_cs: 95964 candidates, 1454 boxes, 148 images (1s)
+features: 282 (54 base, 44 pool-relative sources, categorical ['c_kind']); missing here: 0 (1s)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+done in 0.1 min -> exp_res/cb_SAM3_mp_on_SAM_cs
+  natural, bottom50, % to undef: hsel +735.03, grad_mm0 +859.38, grad_mm1 +889.07, bon_mm0 +952.19, bon_mm1 +936.53, steer_mm0 +1021.00, steer_mm1 +836.09, argmax_pred +920.55, catboost +990.12, oracle +1153.31
+  medical, bottom50, % to undef: hsel +3116.73, grad_mm0 +2151.07, grad_mm1 +3202.60, bon_mm0 +3197.65, bon_mm1 +4256.63, steer_mm0 +1552.46, steer_mm1 +2878.23, argmax_pred +3816.72, catboost +3697.09, oracle +4543.53
+  all subsets, bottom50, % to undef: hsel +1330.45, grad_mm0 +1182.31, grad_mm1 +1467.45, bon_mm0 +1513.56, bon_mm1 +1766.55, steer_mm0 +1153.86, steer_mm1 +1346.63, argmax_pred +1644.59, catboost +1666.86, oracle +2000.86
+  kind bad, all subsets, all boxes (631), % to undef: catboost +1666.86, oracle +2000.86
+  kind best, all subsets, all boxes (631), % to undef: catboost -11.62, oracle +1.15
+=== user-study selector of SAM2.1 -> attacks of SAM2.1 -> exp_res/cb_SAM2.1_mp_on_cs Fri Oct 30 12:51:37 AM MSK 2026
+catboost 1.2.10, GPU, 1 GPU(s) visible, devices 0
+loaded exp_res/pool_SAM2.1_cs: 92400 candidates, 1400 boxes, 142 images (1s)
+features: 282 (54 base, 44 pool-relative sources, categorical ['c_kind']); missing here: 0 (1s)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/.mlspace/envs/pishugin-breps/lib/python3.10/site-packages/numpy/lib/function_base.py:4527: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = subtract(b, a)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/.mlspace/envs/pishugin-breps/lib/python3.10/site-packages/numpy/lib/function_base.py:4527: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = subtract(b, a)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/.mlspace/envs/pishugin-breps/lib/python3.10/site-packages/numpy/lib/function_base.py:4527: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = subtract(b, a)
+done in 0.1 min -> exp_res/cb_SAM2.1_mp_on_cs
+  natural, bottom50, % to undef: hsel +186.85, grad_mm0 +353.86, grad_mm1 +366.43, bon_mm0 +1038.10, bon_mm1 +1035.58, steer_mm0 +1160.30, steer_mm1 +1146.81, argmax_pred +1154.27, catboost +1239.57, oracle +1277.92
+  medical, bottom50, % to undef: hsel +2654.81, grad_mm0 +1561.74, grad_mm1 +1830.82, bon_mm0 +2455.36, bon_mm1 +2183.44, steer_mm0 +1167.93, steer_mm1 +1758.29, argmax_pred +1357.56, catboost +1988.52, oracle +5204.87
+  all subsets, bottom50, % to undef: hsel +803.84, grad_mm0 +655.83, grad_mm1 +732.53, bon_mm0 +1392.42, bon_mm1 +1322.54, steer_mm0 +1162.21, steer_mm1 +1299.68, argmax_pred +1205.10, catboost +1426.80, oracle +2259.65
+  kind bad, all subsets, all boxes (600), % to undef: catboost +1426.80, oracle +2259.65
+  kind best, all subsets, all boxes (600), % to undef: catboost -10.62, oracle +1.35
+=== user-study selector of SAM3 -> attacks of SAM2.1 -> exp_res/cb_SAM3_mp_on_SAM2.1_cs Fri Oct 30 12:51:42 AM MSK 2026
+catboost 1.2.10, GPU, 1 GPU(s) visible, devices 0
+loaded exp_res/pool_SAM2.1_cs: 92400 candidates, 1400 boxes, 142 images (1s)
+features: 282 (54 base, 44 pool-relative sources, categorical ['c_kind']); missing here: 0 (1s)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/.mlspace/envs/pishugin-breps/lib/python3.10/site-packages/numpy/lib/function_base.py:4527: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = subtract(b, a)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/.mlspace/envs/pishugin-breps/lib/python3.10/site-packages/numpy/lib/function_base.py:4527: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = subtract(b, a)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/.mlspace/envs/pishugin-breps/lib/python3.10/site-packages/numpy/lib/function_base.py:4527: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = subtract(b, a)
+done in 0.1 min -> exp_res/cb_SAM3_mp_on_SAM2.1_cs
+  natural, bottom50, % to undef: hsel +186.85, grad_mm0 +353.86, grad_mm1 +366.43, bon_mm0 +1038.10, bon_mm1 +1035.58, steer_mm0 +1160.30, steer_mm1 +1146.81, argmax_pred +1154.27, catboost +1215.48, oracle +1277.92
+  medical, bottom50, % to undef: hsel +2654.81, grad_mm0 +1561.74, grad_mm1 +1830.82, bon_mm0 +2455.36, bon_mm1 +2183.44, steer_mm0 +1167.93, steer_mm1 +1758.29, argmax_pred +1357.56, catboost +2356.91, oracle +5204.87
+  all subsets, bottom50, % to undef: hsel +803.84, grad_mm0 +655.83, grad_mm1 +732.53, bon_mm0 +1392.42, bon_mm1 +1322.54, steer_mm0 +1162.21, steer_mm1 +1299.68, argmax_pred +1205.10, catboost +1500.83, oracle +2259.65
+  kind bad, all subsets, all boxes (600), % to undef: catboost +1500.83, oracle +2259.65
+  kind best, all subsets, all boxes (600), % to undef: catboost -12.47, oracle +1.35
+=== user-study selector of SAM3 -> attacks of SAM3 -> exp_res/cb_SAM3_mp_on_cs Fri Oct 30 12:51:46 AM MSK 2026
+catboost 1.2.10, GPU, 1 GPU(s) visible, devices 0
+loaded exp_res/pool_SAM3_cs: 98604 candidates, 1494 boxes, 154 images (1s)
+features: 282 (54 base, 44 pool-relative sources, categorical ['c_kind']); missing here: 0 (1s)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+done in 0.1 min -> exp_res/cb_SAM3_mp_on_cs
+  natural, bottom50, % to undef: hsel +56.75, grad_mm0 +225.89, grad_mm1 +230.05, bon_mm0 +539.14, bon_mm1 +538.93, steer_mm0 +593.39, steer_mm1 +584.63, argmax_pred +567.87, catboost +616.60, oracle +679.90
+  medical, bottom50, % to undef: hsel +221.53, grad_mm0 +263.15, grad_mm1 +279.32, bon_mm0 +891.29, bon_mm1 +892.16, steer_mm0 +1296.20, steer_mm1 +1255.58, argmax_pred +1309.38, catboost +1284.26, oracle +1384.51
+  all subsets, bottom50, % to undef: hsel +111.67, grad_mm0 +238.31, grad_mm1 +246.47, bon_mm0 +656.52, bon_mm1 +656.67, steer_mm0 +827.66, steer_mm1 +808.28, argmax_pred +815.04, catboost +839.15, oracle +914.77
+  kind bad, all subsets, all boxes (647), % to undef: catboost +839.15, oracle +914.77
+  kind best, all subsets, all boxes (647), % to undef: catboost -2.43, oracle +1.88
+##### 4/4 the analysis table Fri Oct 30 12:51:51 AM MSK 2026
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/build_paper_table.py:203: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"steer_mm1_{_a(al)}_head"] = R[f"multi_head_{_a(al)}"]
+SAM: 1454 boxes ({'bad': 727, 'best': 727}), 1262 scored by CatBoost, 284 columns (1s)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/build_paper_table.py:203: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"steer_mm1_{_a(al)}_head"] = R[f"multi_head_{_a(al)}"]
+SAM2.1: 1400 boxes ({'bad': 700, 'best': 700}), 1200 scored by CatBoost, 285 columns (1s)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/build_paper_table.py:203: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"steer_mm1_{_a(al)}_head"] = R[f"multi_head_{_a(al)}"]
+SAM3: 1494 boxes ({'bad': 747, 'best': 747}), 1294 scored by CatBoost, 269 columns (1s)
+ model annotation  domain  undef_iou  hsel_iou  grad_mm0_iou  grad_mm1_iou  bon_mm0_iou  bon_mm1_iou  steer_mm0_astar_iou  steer_mm1_astar_iou  argmax_pred_iou  cb_cs_iou  cb_us_iou  cbT_us_iou  cbT_cs_iou  pool_oracle_iou
+   SAM     attack     all     0.0810    0.6255        0.7087        0.7260       0.7780       0.7568               0.8143               0.6880           0.7475     0.8749     0.8625      0.7961      0.8618           0.9371
+   SAM     attack medical     0.0671    0.6203        0.6416        0.6189       0.6999       0.6841               0.6108               0.5389           0.6604     0.7446     0.6298      0.5680      0.7535           0.8800
+   SAM     attack natural     0.0828    0.6262        0.7177        0.7402       0.7883       0.7665               0.8413               0.7078           0.7591     0.8922     0.8934      0.8264      0.8762           0.9446
+   SAM      clean     all     0.9363    0.7541        0.9212        0.8498       0.9062       0.8203               0.9027               0.8175           0.8361     0.9292     0.8837      0.8428      0.9195           0.9471
+   SAM      clean medical     0.9114    0.6653        0.8567        0.6740       0.8599       0.6930               0.8168               0.6310           0.6917     0.8994     0.6997      0.6006      0.8602           0.9227
+   SAM      clean natural     0.9396    0.7659        0.9298        0.8732       0.9124       0.8373               0.9141               0.8423           0.8552     0.9332     0.9081      0.8750      0.9274           0.9503
+SAM2.1     attack     all     0.0718    0.1932        0.3143        0.3182       0.7591       0.7576               0.8399               0.8321           0.8371     0.8985     0.8915      0.8712      0.9009           0.9428
+SAM2.1     attack medical     0.0205    0.4499        0.4355        0.4084       0.5388       0.4756               0.3418               0.3577           0.3614     0.4882     0.4865      0.4522      0.5642           0.8545
+SAM2.1     attack natural     0.0756    0.1739        0.3051        0.3115       0.7756       0.7788               0.8774               0.8678           0.8729     0.9293     0.9220      0.9027      0.9263           0.9494
+SAM2.1      clean     all     0.9425    0.8609        0.9233        0.8851       0.9066       0.8613               0.8976               0.8766           0.9004     0.9325     0.9042      0.8865      0.9333           0.9519
+SAM2.1      clean medical     0.8748    0.7349        0.8627        0.8204       0.7532       0.6212               0.5862               0.5093           0.5728     0.7606     0.5430      0.5336      0.7632           0.8967
+SAM2.1      clean natural     0.9475    0.8703        0.9279        0.8900       0.9181       0.8794               0.9210               0.9043           0.9251     0.9454     0.9314      0.9131      0.9461           0.9561
+  SAM3     attack     all     0.1231    0.2292        0.4093        0.4204       0.7703       0.7693               0.8189               0.8127           0.8015     0.8734     0.8533         NaN         NaN           0.9315
+  SAM3     attack medical     0.1362    0.5726        0.5435        0.6024       0.7962       0.7980               0.7111               0.7447           0.8077     0.8085     0.7905         NaN         NaN           0.8812
+  SAM3     attack natural     0.1215    0.1889        0.3936        0.3990       0.7673       0.7659               0.8316               0.8207           0.8008     0.8810     0.8607         NaN         NaN           0.9374
+  SAM3      clean     all     0.9355    0.9152        0.9235        0.9229       0.8970       0.8974               0.8980               0.8979           0.8886     0.9299     0.9129         NaN         NaN           0.9477
+  SAM3      clean medical     0.8885    0.8873        0.8459        0.8699       0.8439       0.8762               0.8114               0.8278           0.8507     0.8574     0.8481         NaN         NaN           0.9109
+  SAM3      clean natural     0.9410    0.9185        0.9326        0.9291       0.9032       0.8999               0.9081               0.9061           0.8930     0.9384     0.9205         NaN         NaN           0.9520
+wrote exp_res/paper_table_cs.csv (4348 rows x 285 columns, 9 MB) and paper_table_cs_columns.md (5s)
+##### done Fri Oct 30 12:51:56 AM MSK 2026, status 0 (log: exp_res/paper_cs.log)
+##### run_cs_all: CS_DIR=exp_res/critical_shifts_full MODELS=SAM SAM2.1 SAM3 GPUS=0 1 2 3 4 5 6 7 US_TAG=_mp TRANSFER_FROM=SAM3 SMOKE=0 Sat Oct 31 07:07:55 PM MSK 2026
+##### 1/4 candidate pools on the attacks Sat Oct 31 07:07:55 PM MSK 2026
+=== SAM pool (--use m, attacks of exp_res/critical_shifts_full) on GPUs 0 1 2 3 4 5 6 7 -> exp_res/pool_SAM_cs Sat Oct 31 07:07:55 PM MSK 2026
+=== SAM merge Sat Oct 31 07:08:51 PM MSK 2026
+critical shifts, single output here vs the JSON: bad: max |d| 0.001, >0.01 0.0%, >0.1 0.0%, mean 0.0804 vs 0.0803; best: max |d| 0.007, >0.01 0.0%, >0.1 0.0%, mean 0.9355 vs 0.9355
+method                      all  bottom50    top50   % to undef (all / b50 / t50)
+undef                    0.5080    0.0804   0.9355   +0.00 / +0.00 / +0.00
+hsel                     0.6985    0.6361   0.7609   +37.51 / +691.38 / -18.67
+grad_mm0                 0.8229    0.7242   0.9215   +62.00 / +801.00 / -1.50
+grad_mm1                 0.7871    0.7227   0.8514   +54.94 / +799.05 / -8.99
+bon_mm0                  0.8486    0.7878   0.9094   +67.05 / +880.02 / -2.80
+bon_mm1                  0.7954    0.7642   0.8267   +56.59 / +850.67 / -11.63
+steer_mm0_a1             0.7183    0.5004   0.9363   +41.41 / +522.51 / +0.08
+steer_mm0_a2             0.8082    0.6818   0.9347   +59.12 / +748.25 / -0.09
+steer_mm0_a3             0.8428    0.7562   0.9295   +65.93 / +840.81 / -0.65
+steer_mm0_a4             0.8552    0.7931   0.9174   +68.37 / +886.66 / -1.94
+steer_mm0_a6             0.8627    0.8135   0.9118   +69.83 / +912.04 / -2.54
+steer_mm0_a8             0.8631    0.8214   0.9047   +69.91 / +921.90 / -3.29
+steer_mm0_a12            0.8572    0.8231   0.8914   +68.76 / +923.96 / -4.72
+steer_mm0_a16            0.8504    0.8229   0.8778   +67.41 / +923.78 / -6.17
+steer_mm0_a24            0.8253    0.8045   0.8461   +62.47 / +900.84 / -9.56
+steer_mm0_a32            0.7585    0.7446   0.7725   +49.33 / +826.28 / -17.42
+steer_mm1_a1             0.7007    0.6292   0.7723   +37.95 / +682.70 / -17.45
+steer_mm1_a2             0.7071    0.6197   0.7945   +39.20 / +670.98 / -15.08
+steer_mm1_a3             0.7215    0.6379   0.8050   +42.04 / +693.64 / -13.95
+steer_mm1_a4             0.7340    0.6632   0.8049   +44.50 / +725.04 / -13.97
+steer_mm1_a6             0.7604    0.6995   0.8213   +49.70 / +770.27 / -12.21
+steer_mm1_a8             0.7833    0.7404   0.8263   +54.21 / +821.05 / -11.68
+steer_mm1_a12            0.8031    0.7743   0.8320   +58.11 / +863.26 / -11.07
+steer_mm1_a16            0.8207    0.7955   0.8458   +61.56 / +889.70 / -9.59
+steer_mm1_a24            0.8147    0.7970   0.8323   +60.38 / +891.49 / -11.03
+steer_mm1_a32            0.7822    0.7672   0.7972   +53.98 / +854.40 / -14.79
+oracle                   0.9415    0.9369   0.9461   +85.35 / +1065.56 / +1.13
+merged 8 shards -> exp_res/pool_SAM_cs: 1454 boxes, 95964 candidates; zero dose 148/148 ok True, own forward ok True; vs repo: grad_mm0 0.0019 (203), grad_mm1 0.00569 (203), bon_mm0 0.000202 (203); groups off 0
+=== SAM2.1 pool (--use m, attacks of exp_res/critical_shifts_full) on GPUs 0 1 2 3 4 5 6 7 -> exp_res/pool_SAM2.1_cs Sat Oct 31 07:09:03 PM MSK 2026
+=== SAM2.1 merge Sat Oct 31 07:10:04 PM MSK 2026
+critical shifts, single output here vs the JSON: bad: max |d| 0.711, >0.01 0.1%, >0.1 0.1%, mean 0.0739 vs 0.0729; best: max |d| 0.009, >0.01 0.0%, >0.1 0.0%, mean 0.9415 vs 0.9415
+method                      all  bottom50    top50   % to undef (all / b50 / t50)
+undef                    0.5077    0.0739   0.9415   +0.00 / +0.00 / +0.00
+hsel                     0.5294    0.1959   0.8629   +4.28 / +165.19 / -8.35
+grad_mm0                 0.6240    0.3237   0.9244   +22.92 / +338.12 / -1.82
+grad_mm1                 0.6102    0.3309   0.8895   +20.20 / +347.94 / -5.52
+bon_mm0                  0.8429    0.7755   0.9102   +66.02 / +949.73 / -3.32
+bon_mm1                  0.8230    0.7764   0.8696   +62.11 / +950.86 / -7.63
+steer_mm0_a1             0.8033    0.6900   0.9165   +58.22 / +834.02 / -2.66
+steer_mm0_a2             0.8593    0.8036   0.9151   +69.26 / +987.72 / -2.81
+steer_mm0_a3             0.8699    0.8275   0.9123   +71.35 / +1020.05 / -3.10
+steer_mm0_a4             0.8720    0.8400   0.9039   +71.75 / +1037.00 / -3.99
+steer_mm0_a6             0.8737    0.8476   0.8999   +72.10 / +1047.32 / -4.42
+steer_mm0_a8             0.8728    0.8489   0.8968   +71.92 / +1049.04 / -4.75
+steer_mm0_a12            0.8611    0.8426   0.8796   +69.62 / +1040.54 / -6.57
+steer_mm0_a16            0.8453    0.8336   0.8569   +66.50 / +1028.39 / -8.98
+steer_mm0_a24            0.7494    0.7431   0.7557   +47.61 / +905.85 / -19.73
+steer_mm0_a32            0.5282    0.5340   0.5224   +4.04 / +622.79 / -44.51
+steer_mm1_a1             0.7762    0.6836   0.8687   +52.89 / +825.36 / -7.73
+steer_mm1_a2             0.8307    0.7859   0.8755   +63.63 / +963.81 / -7.01
+steer_mm1_a3             0.8446    0.8123   0.8769   +66.36 / +999.50 / -6.86
+steer_mm1_a4             0.8517    0.8233   0.8802   +67.77 / +1014.46 / -6.51
+steer_mm1_a6             0.8580    0.8370   0.8789   +69.00 / +1033.00 / -6.65
+steer_mm1_a8             0.8571    0.8416   0.8726   +68.83 / +1039.15 / -7.31
+steer_mm1_a12            0.8485    0.8382   0.8588   +67.13 / +1034.56 / -8.78
+steer_mm1_a16            0.8336    0.8255   0.8417   +64.20 / +1017.41 / -10.60
+steer_mm1_a24            0.7351    0.7316   0.7385   +44.79 / +890.25 / -21.56
+steer_mm1_a32            0.5197    0.5271   0.5123   +2.36 / +613.44 / -45.59
+oracle                   0.9463    0.9421   0.9506   +86.40 / +1175.15 / +0.97
+merged 8 shards -> exp_res/pool_SAM2.1_cs: 1400 boxes, 92400 candidates; zero dose 142/142 ok True, own forward ok True; vs repo: grad_mm0 0.72 (196), grad_mm1 0.00221 (196), bon_mm0 1.93e-05 (196); groups off 0
+=== SAM3 pool (--use m, attacks of exp_res/critical_shifts_full) on GPUs 0 1 2 3 4 5 6 7 -> exp_res/pool_SAM3_cs Sat Oct 31 07:10:17 PM MSK 2026
+=== SAM3 merge Sat Oct 31 07:11:39 PM MSK 2026
+critical shifts, single output here vs the JSON: bad: max |d| 0.975, >0.01 13.8%, >0.1 8.2%, mean 0.1135 vs 0.0467; best: max |d| 0.838, >0.01 2.4%, >0.1 1.1%, mean 0.9368 vs 0.9406
+method                      all  bottom50    top50   % to undef (all / b50 / t50)
+undef                    0.5251    0.1135   0.9368   +0.00 / +0.00 / +0.00
+hsel                     0.5677    0.2168   0.9187   +8.11 / +90.99 / -1.93
+grad_mm0                 0.6560    0.3878   0.9241   +24.91 / +241.73 / -1.35
+grad_mm1                 0.6604    0.3967   0.9240   +25.76 / +249.58 / -1.36
+bon_mm0                  0.8296    0.7603   0.8989   +57.98 / +569.98 / -4.04
+bon_mm1                  0.8302    0.7607   0.8997   +58.10 / +570.30 / -3.96
+steer_mm0_a1             0.7814    0.6306   0.9321   +48.80 / +455.69 / -0.50
+steer_mm0_a2             0.8349    0.7419   0.9279   +58.99 / +553.72 / -0.94
+steer_mm0_a3             0.8520    0.7794   0.9245   +62.24 / +586.78 / -1.31
+steer_mm0_a4             0.8618    0.8041   0.9196   +64.12 / +608.55 / -1.84
+steer_mm0_a6             0.8665    0.8208   0.9122   +65.01 / +623.24 / -2.62
+steer_mm0_a8             0.8627    0.8252   0.9003   +64.29 / +627.13 / -3.89
+steer_mm0_a12            0.8387    0.8069   0.8706   +59.72 / +610.98 / -7.06
+steer_mm0_a16            0.7998    0.7694   0.8302   +52.30 / +577.95 / -11.38
+steer_mm0_a24            0.6500    0.6379   0.6622   +23.79 / +462.05 / -29.31
+steer_mm0_a32            0.4236    0.4264   0.4208   -19.34 / +275.72 / -55.08
+steer_mm1_a1             0.7854    0.6512   0.9195   +49.56 / +473.82 / -1.84
+steer_mm1_a2             0.8338    0.7486   0.9190   +58.78 / +559.60 / -1.89
+steer_mm1_a3             0.8505    0.7850   0.9159   +61.96 / +591.73 / -2.23
+steer_mm1_a4             0.8570    0.8043   0.9098   +63.21 / +608.68 / -2.88
+steer_mm1_a6             0.8616    0.8206   0.9026   +64.08 / +623.07 / -3.65
+steer_mm1_a8             0.8579    0.8235   0.8924   +63.38 / +625.63 / -4.74
+steer_mm1_a12            0.8328    0.8073   0.8583   +58.58 / +611.33 / -8.38
+steer_mm1_a16            0.7948    0.7680   0.8215   +51.35 / +576.75 / -12.30
+steer_mm1_a24            0.6472    0.6361   0.6584   +23.25 / +460.46 / -29.72
+steer_mm1_a32            0.4221    0.4253   0.4188   -19.63 / +274.79 / -55.29
+oracle                   0.9394    0.9309   0.9479   +78.89 / +720.24 / +1.19
+merged 8 shards -> exp_res/pool_SAM3_cs: 1494 boxes, 98604 candidates; zero dose 154/154 ok True, own forward ok True; vs repo: grad_mm0 0.985 (210), grad_mm1 0.992 (210), bon_mm0 0.0545 (210); groups off 0
+=== done Sat Oct 31 07:11:50 PM MSK 2026, status 0
+##### 2/4 CatBoost trained on the attacks, and its transfer Sat Oct 31 07:11:50 PM MSK 2026
+=== SAM CatBoost exp_res/pool_SAM_cs -> exp_res/cb_SAM_cs Sat Oct 31 07:11:50 PM MSK 2026
+catboost 1.2.10, GPU, 1 GPU(s) visible, devices 0
+loaded exp_res/pool_SAM_cs: 95964 candidates, 1454 boxes, 148 images (1s)
+features: 282 (54 base, 44 pool-relative sources, categorical ['c_kind']); missing here: 0 (1s)
+/home/jovyan/.mlspace/envs/pishugin-breps/lib/python3.10/site-packages/sklearn/model_selection/_split.py:811: UserWarning: The least populated class in y has only 4 members, which is less than n_splits=5.
+  warnings.warn(
+cached OOF scores and models in exp_res/cb_SAM_cs (cfg de25aa57fff43a76); --refit to train again
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+done in 0.1 min -> exp_res/cb_SAM_cs
+  natural, bottom50, % to undef: hsel +735.03, grad_mm0 +859.38, grad_mm1 +889.07, bon_mm0 +952.19, bon_mm1 +936.53, steer_mm0 +1021.00, steer_mm1 +836.09, argmax_pred +920.55, catboost +1090.31, oracle +1153.31
+  medical, bottom50, % to undef: hsel +3116.73, grad_mm0 +2151.07, grad_mm1 +3202.60, bon_mm0 +3197.65, bon_mm1 +4256.63, steer_mm0 +1552.46, steer_mm1 +2878.23, argmax_pred +3816.72, catboost +3611.25, oracle +4543.53
+  all subsets, bottom50, % to undef: hsel +1330.45, grad_mm0 +1182.31, grad_mm1 +1467.45, bon_mm0 +1513.56, bon_mm1 +1766.55, steer_mm0 +1153.86, steer_mm1 +1346.63, argmax_pred +1644.59, catboost +1720.54, oracle +2000.86
+  kind bad, all subsets, all boxes (631), % to undef: catboost +1720.54, oracle +2000.86
+  kind best, all subsets, all boxes (631), % to undef: catboost -1.15, oracle +1.15
+=== SAM2.1 CatBoost exp_res/pool_SAM2.1_cs -> exp_res/cb_SAM2.1_cs Sat Oct 31 07:11:55 PM MSK 2026
+catboost 1.2.10, GPU, 1 GPU(s) visible, devices 0
+loaded exp_res/pool_SAM2.1_cs: 92400 candidates, 1400 boxes, 142 images (1s)
+features: 282 (54 base, 44 pool-relative sources, categorical ['c_kind']); missing here: 0 (1s)
+cached OOF scores and models in exp_res/cb_SAM2.1_cs (cfg 5e0884895e0a548e); --refit to train again
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/.mlspace/envs/pishugin-breps/lib/python3.10/site-packages/numpy/lib/function_base.py:4527: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = subtract(b, a)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/.mlspace/envs/pishugin-breps/lib/python3.10/site-packages/numpy/lib/function_base.py:4527: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = subtract(b, a)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/.mlspace/envs/pishugin-breps/lib/python3.10/site-packages/numpy/lib/function_base.py:4527: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = subtract(b, a)
+done in 0.1 min -> exp_res/cb_SAM2.1_cs
+  natural, bottom50, % to undef: hsel +186.85, grad_mm0 +353.86, grad_mm1 +366.43, bon_mm0 +1038.10, bon_mm1 +1035.58, steer_mm0 +1160.30, steer_mm1 +1146.81, argmax_pred +1154.27, catboost +1240.43, oracle +1277.92
+  medical, bottom50, % to undef: hsel +2654.81, grad_mm0 +1561.74, grad_mm1 +1830.82, bon_mm0 +2455.36, bon_mm1 +2183.44, steer_mm0 +1167.93, steer_mm1 +1758.29, argmax_pred +1357.56, catboost +1934.15, oracle +5204.87
+  all subsets, bottom50, % to undef: hsel +803.84, grad_mm0 +655.83, grad_mm1 +732.53, bon_mm0 +1392.42, bon_mm1 +1322.54, steer_mm0 +1162.21, steer_mm1 +1299.68, argmax_pred +1205.10, catboost +1413.86, oracle +2259.65
+  kind bad, all subsets, all boxes (600), % to undef: catboost +1413.86, oracle +2259.65
+  kind best, all subsets, all boxes (600), % to undef: catboost -3.35, oracle +1.35
+=== SAM3 CatBoost exp_res/pool_SAM3_cs -> exp_res/cb_SAM3_cs Sat Oct 31 07:12:01 PM MSK 2026
+catboost 1.2.10, GPU, 1 GPU(s) visible, devices 0
+loaded exp_res/pool_SAM3_cs: 98604 candidates, 1494 boxes, 154 images (1s)
+features: 282 (54 base, 44 pool-relative sources, categorical ['c_kind']); missing here: 0 (1s)
+/home/jovyan/.mlspace/envs/pishugin-breps/lib/python3.10/site-packages/sklearn/model_selection/_split.py:811: UserWarning: The least populated class in y has only 1 members, which is less than n_splits=5.
+  warnings.warn(
+cached OOF scores and models in exp_res/cb_SAM3_cs (cfg 3ffea4687f80de4a); --refit to train again
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+done in 0.1 min -> exp_res/cb_SAM3_cs
+  natural, bottom50, % to undef: hsel +56.75, grad_mm0 +225.80, grad_mm1 +230.05, bon_mm0 +539.14, bon_mm1 +538.93, steer_mm0 +593.39, steer_mm1 +584.63, argmax_pred +567.87, catboost +633.18, oracle +679.90
+  medical, bottom50, % to undef: hsel +221.53, grad_mm0 +263.15, grad_mm1 +279.32, bon_mm0 +891.29, bon_mm1 +892.16, steer_mm0 +1296.20, steer_mm1 +1255.58, argmax_pred +1309.38, catboost +1282.71, oracle +1384.51
+  all subsets, bottom50, % to undef: hsel +111.67, grad_mm0 +238.25, grad_mm1 +246.47, bon_mm0 +656.52, bon_mm1 +656.67, steer_mm0 +827.66, steer_mm1 +808.28, argmax_pred +815.04, catboost +849.69, oracle +914.77
+  kind bad, all subsets, all boxes (647), % to undef: catboost +849.69, oracle +914.77
+  kind best, all subsets, all boxes (647), % to undef: catboost -1.24, oracle +1.88
+=== transfer SAM3 -> SAM exp_res/pool_SAM_cs -> exp_res/cb_SAM3_on_SAM_cs Sat Oct 31 07:12:07 PM MSK 2026
+catboost 1.2.10, GPU, 1 GPU(s) visible, devices 0
+loaded exp_res/pool_SAM_cs: 95964 candidates, 1454 boxes, 148 images (1s)
+features: 282 (54 base, 44 pool-relative sources, categorical ['c_kind']); missing here: 0 (1s)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+done in 0.1 min -> exp_res/cb_SAM3_on_SAM_cs
+  natural, bottom50, % to undef: hsel +735.03, grad_mm0 +859.38, grad_mm1 +889.07, bon_mm0 +952.19, bon_mm1 +936.53, steer_mm0 +1021.00, steer_mm1 +836.09, argmax_pred +920.55, catboost +1066.56, oracle +1153.31
+  medical, bottom50, % to undef: hsel +3116.73, grad_mm0 +2151.07, grad_mm1 +3202.60, bon_mm0 +3197.65, bon_mm1 +4256.63, steer_mm0 +1552.46, steer_mm1 +2878.23, argmax_pred +3816.72, catboost +4250.57, oracle +4543.53
+  all subsets, bottom50, % to undef: hsel +1330.45, grad_mm0 +1182.31, grad_mm1 +1467.45, bon_mm0 +1513.56, bon_mm1 +1766.55, steer_mm0 +1153.86, steer_mm1 +1346.63, argmax_pred +1644.59, catboost +1862.57, oracle +2000.86
+  kind bad, all subsets, all boxes (631), % to undef: catboost +1862.57, oracle +2000.86
+  kind best, all subsets, all boxes (631), % to undef: catboost -2.33, oracle +1.15
+=== transfer SAM3 -> SAM2.1 exp_res/pool_SAM2.1_cs -> exp_res/cb_SAM3_on_SAM2.1_cs Sat Oct 31 07:12:11 PM MSK 2026
+catboost 1.2.10, GPU, 1 GPU(s) visible, devices 0
+loaded exp_res/pool_SAM2.1_cs: 92400 candidates, 1400 boxes, 142 images (1s)
+features: 282 (54 base, 44 pool-relative sources, categorical ['c_kind']); missing here: 0 (1s)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/.mlspace/envs/pishugin-breps/lib/python3.10/site-packages/numpy/lib/function_base.py:4527: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = subtract(b, a)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/.mlspace/envs/pishugin-breps/lib/python3.10/site-packages/numpy/lib/function_base.py:4527: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = subtract(b, a)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/.mlspace/envs/pishugin-breps/lib/python3.10/site-packages/numpy/lib/function_base.py:4527: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = subtract(b, a)
+done in 0.1 min -> exp_res/cb_SAM3_on_SAM2.1_cs
+  natural, bottom50, % to undef: hsel +186.85, grad_mm0 +353.86, grad_mm1 +366.43, bon_mm0 +1038.10, bon_mm1 +1035.58, steer_mm0 +1160.30, steer_mm1 +1146.81, argmax_pred +1154.27, catboost +1238.35, oracle +1277.92
+  medical, bottom50, % to undef: hsel +2654.81, grad_mm0 +1561.74, grad_mm1 +1830.82, bon_mm0 +2455.36, bon_mm1 +2183.44, steer_mm0 +1167.93, steer_mm1 +1758.29, argmax_pred +1357.56, catboost +2714.66, oracle +5204.87
+  all subsets, bottom50, % to undef: hsel +803.84, grad_mm0 +655.83, grad_mm1 +732.53, bon_mm0 +1392.42, bon_mm1 +1322.54, steer_mm0 +1162.21, steer_mm1 +1299.68, argmax_pred +1205.10, catboost +1607.43, oracle +2259.65
+  kind bad, all subsets, all boxes (600), % to undef: catboost +1607.43, oracle +2259.65
+  kind best, all subsets, all boxes (600), % to undef: catboost -3.25, oracle +1.35
+=== done Sat Oct 31 07:12:16 PM MSK 2026, status 0
+##### 3/4 the user-study selectors on the attacks Sat Oct 31 07:12:16 PM MSK 2026
+=== user-study selector of SAM -> attacks of SAM -> exp_res/cb_SAM_mp_on_cs Sat Oct 31 07:12:16 PM MSK 2026
+catboost 1.2.10, GPU, 1 GPU(s) visible, devices 0
+loaded exp_res/pool_SAM_cs: 95964 candidates, 1454 boxes, 148 images (1s)
+features: 282 (54 base, 44 pool-relative sources, categorical ['c_kind']); missing here: 0 (1s)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+done in 0.1 min -> exp_res/cb_SAM_mp_on_cs
+  natural, bottom50, % to undef: hsel +735.03, grad_mm0 +859.38, grad_mm1 +889.07, bon_mm0 +952.19, bon_mm1 +936.53, steer_mm0 +1021.00, steer_mm1 +836.09, argmax_pred +920.55, catboost +1080.61, oracle +1153.31
+  medical, bottom50, % to undef: hsel +3116.73, grad_mm0 +2151.07, grad_mm1 +3202.60, bon_mm0 +3197.65, bon_mm1 +4256.63, steer_mm0 +1552.46, steer_mm1 +2878.23, argmax_pred +3816.72, catboost +4085.72, oracle +4543.53
+  all subsets, bottom50, % to undef: hsel +1330.45, grad_mm0 +1182.31, grad_mm1 +1467.45, bon_mm0 +1513.56, bon_mm1 +1766.55, steer_mm0 +1153.86, steer_mm1 +1346.63, argmax_pred +1644.59, catboost +1831.88, oracle +2000.86
+  kind bad, all subsets, all boxes (631), % to undef: catboost +1831.88, oracle +2000.86
+  kind best, all subsets, all boxes (631), % to undef: catboost -7.16, oracle +1.15
+=== user-study selector of SAM3 -> attacks of SAM -> exp_res/cb_SAM3_mp_on_SAM_cs Sat Oct 31 07:12:21 PM MSK 2026
+catboost 1.2.10, GPU, 1 GPU(s) visible, devices 0
+loaded exp_res/pool_SAM_cs: 95964 candidates, 1454 boxes, 148 images (1s)
+features: 282 (54 base, 44 pool-relative sources, categorical ['c_kind']); missing here: 0 (1s)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+done in 0.1 min -> exp_res/cb_SAM3_mp_on_SAM_cs
+  natural, bottom50, % to undef: hsel +735.03, grad_mm0 +859.38, grad_mm1 +889.07, bon_mm0 +952.19, bon_mm1 +936.53, steer_mm0 +1021.00, steer_mm1 +836.09, argmax_pred +920.55, catboost +990.12, oracle +1153.31
+  medical, bottom50, % to undef: hsel +3116.73, grad_mm0 +2151.07, grad_mm1 +3202.60, bon_mm0 +3197.65, bon_mm1 +4256.63, steer_mm0 +1552.46, steer_mm1 +2878.23, argmax_pred +3816.72, catboost +3697.09, oracle +4543.53
+  all subsets, bottom50, % to undef: hsel +1330.45, grad_mm0 +1182.31, grad_mm1 +1467.45, bon_mm0 +1513.56, bon_mm1 +1766.55, steer_mm0 +1153.86, steer_mm1 +1346.63, argmax_pred +1644.59, catboost +1666.86, oracle +2000.86
+  kind bad, all subsets, all boxes (631), % to undef: catboost +1666.86, oracle +2000.86
+  kind best, all subsets, all boxes (631), % to undef: catboost -11.62, oracle +1.15
+=== user-study selector of SAM2.1 -> attacks of SAM2.1 -> exp_res/cb_SAM2.1_mp_on_cs Sat Oct 31 07:12:26 PM MSK 2026
+catboost 1.2.10, GPU, 1 GPU(s) visible, devices 0
+loaded exp_res/pool_SAM2.1_cs: 92400 candidates, 1400 boxes, 142 images (1s)
+features: 282 (54 base, 44 pool-relative sources, categorical ['c_kind']); missing here: 0 (1s)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/.mlspace/envs/pishugin-breps/lib/python3.10/site-packages/numpy/lib/function_base.py:4527: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = subtract(b, a)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/.mlspace/envs/pishugin-breps/lib/python3.10/site-packages/numpy/lib/function_base.py:4527: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = subtract(b, a)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/.mlspace/envs/pishugin-breps/lib/python3.10/site-packages/numpy/lib/function_base.py:4527: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = subtract(b, a)
+done in 0.1 min -> exp_res/cb_SAM2.1_mp_on_cs
+  natural, bottom50, % to undef: hsel +186.85, grad_mm0 +353.86, grad_mm1 +366.43, bon_mm0 +1038.10, bon_mm1 +1035.58, steer_mm0 +1160.30, steer_mm1 +1146.81, argmax_pred +1154.27, catboost +1239.57, oracle +1277.92
+  medical, bottom50, % to undef: hsel +2654.81, grad_mm0 +1561.74, grad_mm1 +1830.82, bon_mm0 +2455.36, bon_mm1 +2183.44, steer_mm0 +1167.93, steer_mm1 +1758.29, argmax_pred +1357.56, catboost +1988.52, oracle +5204.87
+  all subsets, bottom50, % to undef: hsel +803.84, grad_mm0 +655.83, grad_mm1 +732.53, bon_mm0 +1392.42, bon_mm1 +1322.54, steer_mm0 +1162.21, steer_mm1 +1299.68, argmax_pred +1205.10, catboost +1426.80, oracle +2259.65
+  kind bad, all subsets, all boxes (600), % to undef: catboost +1426.80, oracle +2259.65
+  kind best, all subsets, all boxes (600), % to undef: catboost -10.62, oracle +1.35
+=== user-study selector of SAM3 -> attacks of SAM2.1 -> exp_res/cb_SAM3_mp_on_SAM2.1_cs Sat Oct 31 07:12:31 PM MSK 2026
+catboost 1.2.10, GPU, 1 GPU(s) visible, devices 0
+loaded exp_res/pool_SAM2.1_cs: 92400 candidates, 1400 boxes, 142 images (1s)
+features: 282 (54 base, 44 pool-relative sources, categorical ['c_kind']); missing here: 0 (1s)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/.mlspace/envs/pishugin-breps/lib/python3.10/site-packages/numpy/lib/function_base.py:4527: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = subtract(b, a)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/.mlspace/envs/pishugin-breps/lib/python3.10/site-packages/numpy/lib/function_base.py:4527: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = subtract(b, a)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/.mlspace/envs/pishugin-breps/lib/python3.10/site-packages/numpy/lib/function_base.py:4527: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = subtract(b, a)
+done in 0.1 min -> exp_res/cb_SAM3_mp_on_SAM2.1_cs
+  natural, bottom50, % to undef: hsel +186.85, grad_mm0 +353.86, grad_mm1 +366.43, bon_mm0 +1038.10, bon_mm1 +1035.58, steer_mm0 +1160.30, steer_mm1 +1146.81, argmax_pred +1154.27, catboost +1215.48, oracle +1277.92
+  medical, bottom50, % to undef: hsel +2654.81, grad_mm0 +1561.74, grad_mm1 +1830.82, bon_mm0 +2455.36, bon_mm1 +2183.44, steer_mm0 +1167.93, steer_mm1 +1758.29, argmax_pred +1357.56, catboost +2356.91, oracle +5204.87
+  all subsets, bottom50, % to undef: hsel +803.84, grad_mm0 +655.83, grad_mm1 +732.53, bon_mm0 +1392.42, bon_mm1 +1322.54, steer_mm0 +1162.21, steer_mm1 +1299.68, argmax_pred +1205.10, catboost +1500.83, oracle +2259.65
+  kind bad, all subsets, all boxes (600), % to undef: catboost +1500.83, oracle +2259.65
+  kind best, all subsets, all boxes (600), % to undef: catboost -12.47, oracle +1.35
+=== user-study selector of SAM3 -> attacks of SAM3 -> exp_res/cb_SAM3_mp_on_cs Sat Oct 31 07:12:35 PM MSK 2026
+catboost 1.2.10, GPU, 1 GPU(s) visible, devices 0
+loaded exp_res/pool_SAM3_cs: 98604 candidates, 1494 boxes, 154 images (1s)
+features: 282 (54 base, 44 pool-relative sources, categorical ['c_kind']); missing here: 0 (1s)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/train_pool_catboost.py:492: RuntimeWarning: divide by zero encountered in divide
+  samp = np.mean([(stat[k][1][:, [icb]] / stat[k][1] - 1) * 100 for k in ks], axis=0)
+done in 0.1 min -> exp_res/cb_SAM3_mp_on_cs
+  natural, bottom50, % to undef: hsel +56.75, grad_mm0 +225.80, grad_mm1 +230.05, bon_mm0 +539.14, bon_mm1 +538.93, steer_mm0 +593.39, steer_mm1 +584.63, argmax_pred +567.87, catboost +616.58, oracle +679.90
+  medical, bottom50, % to undef: hsel +221.53, grad_mm0 +263.15, grad_mm1 +279.32, bon_mm0 +891.29, bon_mm1 +892.16, steer_mm0 +1296.20, steer_mm1 +1255.58, argmax_pred +1309.38, catboost +1284.26, oracle +1384.51
+  all subsets, bottom50, % to undef: hsel +111.67, grad_mm0 +238.25, grad_mm1 +246.47, bon_mm0 +656.52, bon_mm1 +656.67, steer_mm0 +827.66, steer_mm1 +808.28, argmax_pred +815.04, catboost +839.14, oracle +914.77
+  kind bad, all subsets, all boxes (647), % to undef: catboost +839.14, oracle +914.77
+  kind best, all subsets, all boxes (647), % to undef: catboost -2.43, oracle +1.88
+##### 4/4 the analysis table Sat Oct 31 07:12:40 PM MSK 2026
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/build_paper_table.py:203: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"steer_mm1_{_a(al)}_head"] = R[f"multi_head_{_a(al)}"]
+SAM: 1454 boxes ({'bad': 727, 'best': 727}), 1262 scored by CatBoost, 284 columns (1s)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/build_paper_table.py:203: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"steer_mm1_{_a(al)}_head"] = R[f"multi_head_{_a(al)}"]
+SAM2.1: 1400 boxes ({'bad': 700, 'best': 700}), 1200 scored by CatBoost, 285 columns (1s)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/build_paper_table.py:203: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"steer_mm1_{_a(al)}_head"] = R[f"multi_head_{_a(al)}"]
+SAM3: 1494 boxes ({'bad': 747, 'best': 747}), 1294 scored by CatBoost, 269 columns (1s)
+ model annotation  domain  undef_iou  hsel_iou  grad_mm0_iou  grad_mm1_iou  bon_mm0_iou  bon_mm1_iou  steer_mm0_astar_iou  steer_mm1_astar_iou  argmax_pred_iou  cb_cs_iou  cb_us_iou  cbT_us_iou  cbT_cs_iou  pool_oracle_iou
+   SAM     attack     all     0.0810    0.6255        0.7087        0.7260       0.7780       0.7568               0.8143               0.6880           0.7475     0.8749     0.8625      0.7961      0.8618           0.9371
+   SAM     attack medical     0.0671    0.6203        0.6416        0.6189       0.6999       0.6841               0.6108               0.5389           0.6604     0.7446     0.6298      0.5680      0.7535           0.8800
+   SAM     attack natural     0.0828    0.6262        0.7177        0.7402       0.7883       0.7665               0.8413               0.7078           0.7591     0.8922     0.8934      0.8264      0.8762           0.9446
+   SAM      clean     all     0.9363    0.7541        0.9212        0.8498       0.9062       0.8203               0.9027               0.8175           0.8361     0.9292     0.8837      0.8428      0.9195           0.9471
+   SAM      clean medical     0.9114    0.6653        0.8567        0.6740       0.8599       0.6930               0.8168               0.6310           0.6917     0.8994     0.6997      0.6006      0.8602           0.9227
+   SAM      clean natural     0.9396    0.7659        0.9298        0.8732       0.9124       0.8373               0.9141               0.8423           0.8552     0.9332     0.9081      0.8750      0.9274           0.9503
+SAM2.1     attack     all     0.0718    0.1932        0.3143        0.3182       0.7591       0.7576               0.8399               0.8321           0.8371     0.8985     0.8915      0.8712      0.9009           0.9428
+SAM2.1     attack medical     0.0205    0.4499        0.4355        0.4084       0.5388       0.4756               0.3418               0.3577           0.3614     0.4882     0.4865      0.4522      0.5642           0.8545
+SAM2.1     attack natural     0.0756    0.1739        0.3051        0.3115       0.7756       0.7788               0.8774               0.8678           0.8729     0.9293     0.9220      0.9027      0.9263           0.9494
+SAM2.1      clean     all     0.9425    0.8609        0.9233        0.8851       0.9066       0.8613               0.8976               0.8766           0.9004     0.9325     0.9042      0.8865      0.9333           0.9519
+SAM2.1      clean medical     0.8748    0.7349        0.8627        0.8204       0.7532       0.6212               0.5862               0.5093           0.5728     0.7606     0.5430      0.5336      0.7632           0.8967
+SAM2.1      clean natural     0.9475    0.8703        0.9279        0.8900       0.9181       0.8794               0.9210               0.9043           0.9251     0.9454     0.9314      0.9131      0.9461           0.9561
+  SAM3     attack     all     0.1231    0.2292        0.4092        0.4204       0.7703       0.7693               0.8189               0.8127           0.8015     0.8733     0.8533         NaN         NaN           0.9315
+  SAM3     attack medical     0.1362    0.5726        0.5435        0.6024       0.7962       0.7980               0.7111               0.7447           0.8077     0.8085     0.7905         NaN         NaN           0.8812
+  SAM3     attack natural     0.1215    0.1889        0.3935        0.3990       0.7673       0.7659               0.8316               0.8207           0.8008     0.8809     0.8606         NaN         NaN           0.9374
+  SAM3      clean     all     0.9355    0.9152        0.9235        0.9228       0.8970       0.8974               0.8980               0.8979           0.8886     0.9299     0.9129         NaN         NaN           0.9477
+  SAM3      clean medical     0.8885    0.8873        0.8459        0.8699       0.8439       0.8762               0.8114               0.8278           0.8507     0.8574     0.8481         NaN         NaN           0.9109
+  SAM3      clean natural     0.9410    0.9185        0.9326        0.9291       0.9032       0.8999               0.9081               0.9061           0.8930     0.9384     0.9205         NaN         NaN           0.9520
+wrote exp_res/paper_table_cs.csv (4348 rows x 285 columns, 9 MB) and paper_table_cs_columns.md (5s)
+##### done Sat Oct 31 07:12:47 PM MSK 2026, status 0 (log: exp_res/paper_cs.log)

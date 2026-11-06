@@ -1,0 +1,416 @@
+##### run_paper_all: USE=mp TAG=_mp MODELS=SAM SAM2.1 SAM3 GPUS=0 1 2 3 4 5 6 7 TRANSFER_FROM=SAM3 SMOKE=0 Thu Oct 29 09:20:58 PM MSK 2026
+##### 1/3 candidate pools Thu Oct 29 09:20:58 PM MSK 2026
+=== SAM pool (--use mp) on GPUs 0 1 2 3 4 5 6 7 -> exp_res/pool_SAM_mp Thu Oct 29 09:20:58 PM MSK 2026
+=== SAM merge Thu Oct 29 09:30:09 PM MSK 2026
+method                      all  bottom50    top50   % to undef (all / b50 / t50)
+undef                    0.7379    0.6693   0.8065   +0.00 / +0.00 / +0.00
+hsel                     0.7669    0.7236   0.8102   +3.94 / +8.12 / +0.47
+grad_mm0                 0.7509    0.6972   0.8047   +1.77 / +4.17 / -0.22
+grad_mm1                 0.7693    0.7288   0.8098   +4.26 / +8.90 / +0.41
+bon_mm0                  0.7529    0.7069   0.7989   +2.04 / +5.62 / -0.93
+bon_mm1                  0.7712    0.7367   0.8057   +4.52 / +10.08 / -0.09
+steer_mm0_a1             0.7446    0.6797   0.8096   +0.92 / +1.56 / +0.39
+steer_mm0_a2             0.7501    0.6887   0.8114   +1.65 / +2.91 / +0.62
+steer_mm0_a3             0.7547    0.6968   0.8126   +2.28 / +4.11 / +0.76
+steer_mm0_a4             0.7580    0.7030   0.8130   +2.73 / +5.04 / +0.81
+steer_mm0_a6             0.7626    0.7121   0.8131   +3.35 / +6.40 / +0.82
+steer_mm0_a8             0.7644    0.7177   0.8111   +3.60 / +7.24 / +0.58
+steer_mm0_a12            0.7620    0.7204   0.8035   +3.27 / +7.64 / -0.37
+steer_mm0_a16            0.7544    0.7166   0.7922   +2.25 / +7.07 / -1.76
+steer_mm0_a24            0.7146    0.6831   0.7461   -3.16 / +2.07 / -7.49
+steer_mm0_a32            0.6269    0.6031   0.6507   -15.04 / -9.88 / -19.32
+steer_mm1_a1             0.7698    0.7283   0.8112   +4.32 / +8.83 / +0.59
+steer_mm1_a2             0.7723    0.7322   0.8124   +4.67 / +9.41 / +0.74
+steer_mm1_a3             0.7742    0.7350   0.8134   +4.93 / +9.83 / +0.86
+steer_mm1_a4             0.7756    0.7376   0.8135   +5.11 / +10.22 / +0.87
+steer_mm1_a6             0.7769    0.7401   0.8136   +5.28 / +10.59 / +0.88
+steer_mm1_a8             0.7765    0.7410   0.8119   +5.23 / +10.73 / +0.68
+steer_mm1_a12            0.7744    0.7407   0.8080   +4.95 / +10.68 / +0.19
+steer_mm1_a16            0.7697    0.7370   0.8024   +4.31 / +10.12 / -0.50
+steer_mm1_a24            0.7416    0.7134   0.7698   +0.51 / +6.60 / -4.54
+steer_mm1_a32            0.6853    0.6623   0.7083   -7.13 / -1.05 / -12.17
+oracle                   0.8385    0.8169   0.8600   +13.64 / +22.06 / +6.64
+merged 8 shards -> exp_res/pool_SAM_mp: 24999 boxes, 1649934 candidates; zero dose 500/500 ok True, own forward ok True; vs repo: grad_mm0 0.0044 (264), grad_mm1 0.000645 (264), bon_mm0 0.000138 (264); groups off 0
+=== SAM2.1 pool (--use mp) on GPUs 0 1 2 3 4 5 6 7 -> exp_res/pool_SAM2.1_mp Thu Oct 29 09:32:41 PM MSK 2026
+=== SAM2.1 merge Thu Oct 29 09:55:29 PM MSK 2026
+method                      all  bottom50    top50   % to undef (all / b50 / t50)
+undef                    0.7677    0.7010   0.8344   +0.00 / +0.00 / +0.00
+hsel                     0.7595    0.6984   0.8205   -1.07 / -0.37 / -1.67
+grad_mm0                 0.7710    0.7128   0.8292   +0.43 / +1.69 / -0.63
+grad_mm1                 0.7660    0.7110   0.8210   -0.22 / +1.43 / -1.61
+bon_mm0                  0.7776    0.7326   0.8226   +1.29 / +4.51 / -1.42
+bon_mm1                  0.7728    0.7295   0.8161   +0.66 / +4.06 / -2.20
+steer_mm0_a1             0.7736    0.7133   0.8339   +0.77 / +1.76 / -0.07
+steer_mm0_a2             0.7779    0.7231   0.8328   +1.33 / +3.15 / -0.20
+steer_mm0_a3             0.7811    0.7304   0.8317   +1.74 / +4.20 / -0.33
+steer_mm0_a4             0.7833    0.7369   0.8297   +2.03 / +5.12 / -0.56
+steer_mm0_a6             0.7845    0.7426   0.8264   +2.19 / +5.94 / -0.96
+steer_mm0_a8             0.7823    0.7438   0.8208   +1.90 / +6.11 / -1.64
+steer_mm0_a12            0.7701    0.7356   0.8047   +0.31 / +4.94 / -3.57
+steer_mm0_a16            0.7450    0.7144   0.7756   -2.95 / +1.92 / -7.05
+steer_mm0_a24            0.6003    0.5839   0.6168   -21.80 / -16.71 / -26.08
+steer_mm0_a32            0.2869    0.2996   0.2742   -62.63 / -57.26 / -67.14
+steer_mm1_a1             0.7642    0.7089   0.8194   -0.46 / +1.13 / -1.80
+steer_mm1_a2             0.7672    0.7159   0.8186   -0.06 / +2.12 / -1.90
+steer_mm1_a3             0.7691    0.7211   0.8172   +0.19 / +2.87 / -2.07
+steer_mm1_a4             0.7711    0.7263   0.8158   +0.44 / +3.61 / -2.23
+steer_mm1_a6             0.7721    0.7320   0.8123   +0.58 / +4.42 / -2.65
+steer_mm1_a8             0.7696    0.7327   0.8064   +0.24 / +4.53 / -3.36
+steer_mm1_a12            0.7603    0.7275   0.7932   -0.96 / +3.78 / -4.95
+steer_mm1_a16            0.7399    0.7096   0.7702   -3.63 / +1.23 / -7.70
+steer_mm1_a24            0.5958    0.5788   0.6129   -22.39 / -17.44 / -26.55
+steer_mm1_a32            0.2858    0.2977   0.2739   -62.77 / -57.53 / -67.17
+oracle                   0.8436    0.8192   0.8681   +9.89 / +16.86 / +4.03
+merged 8 shards -> exp_res/pool_SAM2.1_mp: 24999 boxes, 1649934 candidates; zero dose 500/500 ok True, own forward ok True; vs repo: grad_mm0 0.00527 (264), grad_mm1 0.000107 (264), bon_mm0 6.97e-05 (264); groups off 0
+=== SAM3 pool (--use mp) on GPUs 0 1 2 3 4 5 6 7 -> exp_res/pool_SAM3_mp Thu Oct 29 09:57:47 PM MSK 2026
+=== SAM3 merge Thu Oct 29 10:11:29 PM MSK 2026
+method                      all  bottom50    top50   % to undef (all / b50 / t50)
+undef                    0.7702    0.7061   0.8343   +0.00 / +0.00 / +0.00
+hsel                     0.7722    0.7131   0.8313   +0.26 / +0.99 / -0.35
+grad_mm0                 0.7778    0.7274   0.8282   +0.98 / +3.01 / -0.73
+grad_mm1                 0.7830    0.7331   0.8329   +1.66 / +3.83 / -0.17
+bon_mm0                  0.7833    0.7390   0.8277   +1.71 / +4.66 / -0.79
+bon_mm1                  0.7836    0.7408   0.8264   +1.74 / +4.92 / -0.95
+steer_mm0_a1             0.7746    0.7161   0.8331   +0.57 / +1.42 / -0.15
+steer_mm0_a2             0.7790    0.7247   0.8332   +1.14 / +2.64 / -0.13
+steer_mm0_a3             0.7825    0.7318   0.8332   +1.60 / +3.64 / -0.13
+steer_mm0_a4             0.7853    0.7367   0.8338   +1.96 / +4.34 / -0.06
+steer_mm0_a6             0.7886    0.7436   0.8336   +2.39 / +5.31 / -0.08
+steer_mm0_a8             0.7883    0.7457   0.8308   +2.35 / +5.61 / -0.42
+steer_mm0_a12            0.7830    0.7435   0.8225   +1.66 / +5.30 / -1.41
+steer_mm0_a16            0.7664    0.7286   0.8041   -0.49 / +3.20 / -3.61
+steer_mm0_a24            0.6430    0.6089   0.6770   -16.51 / -13.76 / -18.85
+steer_mm0_a32            0.2907    0.2839   0.2975   -62.26 / -59.79 / -64.35
+steer_mm1_a1             0.7774    0.7222   0.8326   +0.94 / +2.28 / -0.20
+steer_mm1_a2             0.7818    0.7306   0.8330   +1.51 / +3.48 / -0.15
+steer_mm1_a3             0.7850    0.7374   0.8326   +1.93 / +4.44 / -0.20
+steer_mm1_a4             0.7868    0.7414   0.8323   +2.16 / +5.00 / -0.24
+steer_mm1_a6             0.7877    0.7453   0.8301   +2.27 / +5.56 / -0.50
+steer_mm1_a8             0.7854    0.7459   0.8249   +1.98 / +5.64 / -1.12
+steer_mm1_a12            0.7778    0.7407   0.8148   +0.98 / +4.90 / -2.33
+steer_mm1_a16            0.7610    0.7250   0.7970   -1.19 / +2.68 / -4.47
+steer_mm1_a24            0.6370    0.6035   0.6704   -17.30 / -14.52 / -19.64
+steer_mm1_a32            0.2889    0.2824   0.2954   -62.49 / -60.00 / -64.60
+oracle                   0.8418    0.8142   0.8695   +9.30 / +15.32 / +4.22
+merged 8 shards -> exp_res/pool_SAM3_mp: 24999 boxes, 1649934 candidates; zero dose 500/500 ok True, own forward ok True; vs repo: grad_mm0 0.113 (264), grad_mm1 0.0734 (264), bon_mm0 0.218 (264); groups off 0
+=== done Thu Oct 29 10:13:35 PM MSK 2026, status 0
+##### 2/3 CatBoost and transfer Thu Oct 29 10:13:35 PM MSK 2026
+=== SAM CatBoost exp_res/pool_SAM_mp -> exp_res/cb_SAM_mp Thu Oct 29 10:13:35 PM MSK 2026
+catboost 1.2.10, GPU, 1 GPU(s) visible, devices 0
+loaded exp_res/pool_SAM_mp: 1649934 candidates, 24999 boxes, 500 images (20s)
+features: 282 (54 base, 44 pool-relative sources, categorical ['c_kind']); missing here: 0 (37s)
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Groupwise loss function. OneHotMaxSize set to 10
+0:	total: 190ms	remaining: 2m 31s
+100:	total: 11.7s	remaining: 1m 20s
+200:	total: 23.2s	remaining: 1m 9s
+300:	total: 34.7s	remaining: 57.5s
+400:	total: 46.2s	remaining: 46s
+500:	total: 57.7s	remaining: 34.5s
+600:	total: 1m 9s	remaining: 22.9s
+700:	total: 1m 20s	remaining: 11.4s
+799:	total: 1m 32s	remaining: 0us
+fold 0: train 1253934 / test 313500 candidates, 95 test images (95s)
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Groupwise loss function. OneHotMaxSize set to 10
+0:	total: 120ms	remaining: 1m 35s
+100:	total: 11.7s	remaining: 1m 20s
+200:	total: 23.1s	remaining: 1m 8s
+300:	total: 34.6s	remaining: 57.4s
+400:	total: 46.2s	remaining: 45.9s
+500:	total: 57.7s	remaining: 34.4s
+600:	total: 1m 9s	remaining: 22.9s
+700:	total: 1m 20s	remaining: 11.4s
+799:	total: 1m 32s	remaining: 0us
+fold 1: train 1253934 / test 313500 candidates, 95 test images (95s)
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Groupwise loss function. OneHotMaxSize set to 10
+0:	total: 120ms	remaining: 1m 35s
+100:	total: 11.6s	remaining: 1m 19s
+200:	total: 23s	remaining: 1m 8s
+300:	total: 34.6s	remaining: 57.3s
+400:	total: 43.8s	remaining: 43.6s
+500:	total: 45.1s	remaining: 26.9s
+600:	total: 46.1s	remaining: 15.3s
+700:	total: 47.2s	remaining: 6.66s
+799:	total: 48.2s	remaining: 0us
+fold 2: train 1254000 / test 313434 candidates, 95 test images (51s)
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Groupwise loss function. OneHotMaxSize set to 10
+0:	total: 10.6ms	remaining: 8.46s
+100:	total: 1.63s	remaining: 11.3s
+200:	total: 2.69s	remaining: 8.01s
+300:	total: 3.74s	remaining: 6.2s
+400:	total: 4.81s	remaining: 4.79s
+500:	total: 5.89s	remaining: 3.51s
+600:	total: 6.96s	remaining: 2.3s
+700:	total: 8.03s	remaining: 1.13s
+799:	total: 9.09s	remaining: 0us
+fold 3: train 1253934 / test 313500 candidates, 95 test images (11s)
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Groupwise loss function. OneHotMaxSize set to 10
+0:	total: 49.3ms	remaining: 39.4s
+100:	total: 1.62s	remaining: 11.2s
+200:	total: 2.63s	remaining: 7.84s
+300:	total: 3.63s	remaining: 6.01s
+400:	total: 4.63s	remaining: 4.61s
+500:	total: 5.66s	remaining: 3.38s
+600:	total: 6.68s	remaining: 2.21s
+700:	total: 7.7s	remaining: 1.09s
+799:	total: 8.71s	remaining: 0us
+fold 4: train 1253934 / test 313500 candidates, 95 test images (11s)
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Groupwise loss function. OneHotMaxSize set to 10
+0:	total: 11.7ms	remaining: 9.38s
+100:	total: 1.17s	remaining: 8.13s
+200:	total: 3.45s	remaining: 10.3s
+300:	total: 4.94s	remaining: 8.19s
+400:	total: 6.17s	remaining: 6.14s
+500:	total: 7.44s	remaining: 4.44s
+600:	total: 8.71s	remaining: 2.88s
+700:	total: 10s	remaining: 1.41s
+799:	total: 11.2s	remaining: 0us
+full model on 475 images (13s)
+done in 6.0 min -> exp_res/cb_SAM_mp
+  natural, bottom50, % to undef: hsel +10.05, grad_mm0 +4.75, grad_mm1 +10.98, bon_mm0 +6.11, bon_mm1 +12.19, steer_mm0 +8.94, steer_mm1 +13.33, argmax_pred +10.30, catboost +16.19, oracle +23.34
+  medical, bottom50, % to undef: hsel +4.83, grad_mm0 +2.84, grad_mm1 +4.98, bon_mm0 +4.35, bon_mm1 +6.00, steer_mm0 +2.98, steer_mm1 +5.25, argmax_pred +2.50, catboost +12.08, oracle +24.39
+  all subsets, bottom50, % to undef: hsel +8.48, grad_mm0 +4.17, grad_mm1 +9.18, bon_mm0 +5.58, bon_mm1 +10.33, steer_mm0 +7.15, steer_mm1 +10.90, argmax_pred +7.96, catboost +14.96, oracle +23.65
+  kind m, all subsets, all boxes (11875), % to undef: catboost +8.84, oracle +15.88
+  kind p, all subsets, all boxes (11874), % to undef: catboost +7.37, oracle +13.36
+=== SAM2.1 CatBoost exp_res/pool_SAM2.1_mp -> exp_res/cb_SAM2.1_mp Thu Oct 29 10:19:39 PM MSK 2026
+catboost 1.2.10, GPU, 1 GPU(s) visible, devices 0
+loaded exp_res/pool_SAM2.1_mp: 1649934 candidates, 24999 boxes, 500 images (19s)
+features: 282 (54 base, 44 pool-relative sources, categorical ['c_kind']); missing here: 0 (34s)
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Groupwise loss function. OneHotMaxSize set to 10
+0:	total: 164ms	remaining: 2m 11s
+100:	total: 11.6s	remaining: 1m 20s
+200:	total: 23.1s	remaining: 1m 8s
+300:	total: 34.7s	remaining: 57.5s
+400:	total: 46.2s	remaining: 45.9s
+500:	total: 57.7s	remaining: 34.4s
+600:	total: 1m 9s	remaining: 22.9s
+700:	total: 1m 20s	remaining: 11.4s
+799:	total: 1m 32s	remaining: 0us
+fold 0: train 1253934 / test 313500 candidates, 95 test images (95s)
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Groupwise loss function. OneHotMaxSize set to 10
+0:	total: 120ms	remaining: 1m 36s
+100:	total: 11.6s	remaining: 1m 20s
+200:	total: 23.1s	remaining: 1m 8s
+300:	total: 34.6s	remaining: 57.4s
+400:	total: 46.1s	remaining: 45.9s
+500:	total: 57.6s	remaining: 34.4s
+600:	total: 1m 5s	remaining: 21.7s
+700:	total: 1m 6s	remaining: 9.44s
+799:	total: 1m 7s	remaining: 0us
+fold 1: train 1253934 / test 313500 candidates, 95 test images (71s)
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Groupwise loss function. OneHotMaxSize set to 10
+0:	total: 117ms	remaining: 1m 33s
+100:	total: 2.19s	remaining: 15.1s
+200:	total: 3.8s	remaining: 11.3s
+300:	total: 4.89s	remaining: 8.11s
+400:	total: 5.93s	remaining: 5.9s
+500:	total: 6.99s	remaining: 4.17s
+600:	total: 8.07s	remaining: 2.67s
+700:	total: 9.13s	remaining: 1.29s
+799:	total: 10.2s	remaining: 0us
+fold 2: train 1254000 / test 313434 candidates, 95 test images (13s)
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Groupwise loss function. OneHotMaxSize set to 10
+0:	total: 11.2ms	remaining: 8.96s
+100:	total: 1.94s	remaining: 13.4s
+200:	total: 3s	remaining: 8.94s
+300:	total: 4.01s	remaining: 6.65s
+400:	total: 5.03s	remaining: 5s
+500:	total: 6.05s	remaining: 3.61s
+600:	total: 7.09s	remaining: 2.35s
+700:	total: 8.1s	remaining: 1.14s
+799:	total: 9.11s	remaining: 0us
+fold 3: train 1253934 / test 313500 candidates, 95 test images (12s)
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Groupwise loss function. OneHotMaxSize set to 10
+0:	total: 10.9ms	remaining: 8.68s
+100:	total: 2.15s	remaining: 14.9s
+200:	total: 3.45s	remaining: 10.3s
+300:	total: 4.5s	remaining: 7.47s
+400:	total: 5.59s	remaining: 5.56s
+500:	total: 6.67s	remaining: 3.98s
+600:	total: 7.74s	remaining: 2.56s
+700:	total: 8.81s	remaining: 1.24s
+799:	total: 9.86s	remaining: 0us
+fold 4: train 1253934 / test 313500 candidates, 95 test images (12s)
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Groupwise loss function. OneHotMaxSize set to 10
+0:	total: 12.9ms	remaining: 10.3s
+100:	total: 1.21s	remaining: 8.36s
+200:	total: 6.76s	remaining: 20.2s
+300:	total: 18.4s	remaining: 30.6s
+400:	total: 30.1s	remaining: 30s
+500:	total: 41.8s	remaining: 24.9s
+600:	total: 53.5s	remaining: 17.7s
+700:	total: 1m 5s	remaining: 9.2s
+799:	total: 1m 16s	remaining: 0us
+full model on 475 images (78s)
+done in 6.0 min -> exp_res/cb_SAM2.1_mp
+  natural, bottom50, % to undef: hsel +0.59, grad_mm0 +1.13, grad_mm1 +1.66, bon_mm0 +4.11, bon_mm1 +4.32, steer_mm0 +6.50, steer_mm1 +6.69, argmax_pred +5.33, catboost +9.62, oracle +16.13
+  medical, bottom50, % to undef: hsel -2.41, grad_mm0 +3.27, grad_mm1 +0.92, bon_mm0 +5.16, bon_mm1 +3.02, steer_mm0 +3.61, steer_mm1 -2.53, argmax_pred -5.40, catboost +9.88, oracle +21.79
+  all subsets, bottom50, % to undef: hsel -0.31, grad_mm0 +1.77, grad_mm1 +1.44, bon_mm0 +4.43, bon_mm1 +3.93, steer_mm0 +5.63, steer_mm1 +3.93, argmax_pred +2.11, catboost +9.69, oracle +17.83
+  kind m, all subsets, all boxes (11875), % to undef: catboost +5.17, oracle +11.48
+  kind p, all subsets, all boxes (11874), % to undef: catboost +3.77, oracle +9.39
+=== SAM3 CatBoost exp_res/pool_SAM3_mp -> exp_res/cb_SAM3_mp Thu Oct 29 10:25:41 PM MSK 2026
+catboost 1.2.10, GPU, 1 GPU(s) visible, devices 0
+loaded exp_res/pool_SAM3_mp: 1649934 candidates, 24999 boxes, 500 images (19s)
+features: 282 (54 base, 44 pool-relative sources, categorical ['c_kind']); missing here: 0 (33s)
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Groupwise loss function. OneHotMaxSize set to 10
+0:	total: 193ms	remaining: 2m 34s
+100:	total: 11.7s	remaining: 1m 21s
+200:	total: 23.3s	remaining: 1m 9s
+300:	total: 34.8s	remaining: 57.7s
+400:	total: 46.3s	remaining: 46.1s
+500:	total: 57.8s	remaining: 34.5s
+600:	total: 1m 9s	remaining: 23s
+700:	total: 1m 20s	remaining: 11.4s
+799:	total: 1m 28s	remaining: 0us
+fold 0: train 1253934 / test 313500 candidates, 95 test images (91s)
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Groupwise loss function. OneHotMaxSize set to 10
+0:	total: 11.3ms	remaining: 9s
+100:	total: 1.05s	remaining: 7.27s
+200:	total: 2.06s	remaining: 6.14s
+300:	total: 4.89s	remaining: 8.1s
+400:	total: 6.49s	remaining: 6.46s
+500:	total: 7.55s	remaining: 4.51s
+600:	total: 8.61s	remaining: 2.85s
+700:	total: 9.68s	remaining: 1.37s
+799:	total: 10.7s	remaining: 0us
+fold 1: train 1253934 / test 313500 candidates, 95 test images (13s)
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Groupwise loss function. OneHotMaxSize set to 10
+0:	total: 11.1ms	remaining: 8.87s
+100:	total: 1.1s	remaining: 7.63s
+200:	total: 2.16s	remaining: 6.43s
+300:	total: 4.04s	remaining: 6.69s
+400:	total: 5.08s	remaining: 5.05s
+500:	total: 6.1s	remaining: 3.64s
+600:	total: 7.11s	remaining: 2.35s
+700:	total: 8.12s	remaining: 1.15s
+799:	total: 9.12s	remaining: 0us
+fold 2: train 1254000 / test 313434 candidates, 95 test images (12s)
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Groupwise loss function. OneHotMaxSize set to 10
+0:	total: 10.7ms	remaining: 8.59s
+100:	total: 1.33s	remaining: 9.22s
+200:	total: 2.33s	remaining: 6.96s
+300:	total: 4.47s	remaining: 7.41s
+400:	total: 5.77s	remaining: 5.74s
+500:	total: 6.82s	remaining: 4.07s
+600:	total: 7.89s	remaining: 2.61s
+700:	total: 9.01s	remaining: 1.27s
+799:	total: 10.1s	remaining: 0us
+fold 3: train 1253934 / test 313500 candidates, 95 test images (12s)
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Groupwise loss function. OneHotMaxSize set to 10
+0:	total: 11.2ms	remaining: 8.91s
+100:	total: 1.09s	remaining: 7.57s
+200:	total: 2.16s	remaining: 6.45s
+300:	total: 3.4s	remaining: 5.63s
+400:	total: 15s	remaining: 14.9s
+500:	total: 26.5s	remaining: 15.8s
+600:	total: 38s	remaining: 12.6s
+700:	total: 49.5s	remaining: 6.99s
+799:	total: 1m	remaining: 0us
+fold 4: train 1253934 / test 313500 candidates, 95 test images (64s)
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Metric PFound is not implemented on GPU. Will use CPU for metric computation, this could significantly affect learning time
+Groupwise loss function. OneHotMaxSize set to 10
+0:	total: 122ms	remaining: 1m 37s
+100:	total: 11.8s	remaining: 1m 21s
+200:	total: 23.5s	remaining: 1m 9s
+300:	total: 35.2s	remaining: 58.3s
+400:	total: 46.8s	remaining: 46.6s
+500:	total: 58.5s	remaining: 34.9s
+600:	total: 1m 10s	remaining: 23.2s
+700:	total: 1m 21s	remaining: 11.6s
+799:	total: 1m 33s	remaining: 0us
+full model on 475 images (95s)
+done in 6.1 min -> exp_res/cb_SAM3_mp
+  natural, bottom50, % to undef: hsel +0.23, grad_mm0 +2.83, grad_mm1 +2.83, bon_mm0 +3.99, bon_mm1 +3.91, steer_mm0 +4.52, steer_mm1 +4.17, argmax_pred +4.98, catboost +7.42, oracle +13.46
+  medical, bottom50, % to undef: hsel +3.03, grad_mm0 +3.97, grad_mm1 +7.04, bon_mm0 +5.98, bon_mm1 +7.18, steer_mm0 +8.86, steer_mm1 +9.41, argmax_pred +3.91, catboost +12.38, oracle +22.69
+  all subsets, bottom50, % to undef: hsel +1.07, grad_mm0 +3.17, grad_mm1 +4.10, bon_mm0 +4.59, bon_mm1 +4.89, steer_mm0 +5.82, steer_mm1 +5.74, argmax_pred +4.66, catboost +8.91, oracle +16.23
+  kind m, all subsets, all boxes (11875), % to undef: catboost +4.74, oracle +10.58
+  kind p, all subsets, all boxes (11874), % to undef: catboost +4.12, oracle +9.05
+=== transfer SAM3 -> SAM exp_res/pool_SAM_mp -> exp_res/cb_SAM3_on_SAM_mp Thu Oct 29 10:31:49 PM MSK 2026
+catboost 1.2.10, GPU, 1 GPU(s) visible, devices 0
+loaded exp_res/pool_SAM_mp: 1649934 candidates, 24999 boxes, 500 images (19s)
+features: 282 (54 base, 44 pool-relative sources, categorical ['c_kind']); missing here: 0 (32s)
+done in 1.1 min -> exp_res/cb_SAM3_on_SAM_mp
+  natural, bottom50, % to undef: hsel +10.05, grad_mm0 +4.75, grad_mm1 +10.98, bon_mm0 +6.11, bon_mm1 +12.19, steer_mm0 +8.94, steer_mm1 +13.33, argmax_pred +10.30, catboost +14.59, oracle +23.34
+  medical, bottom50, % to undef: hsel +4.83, grad_mm0 +2.84, grad_mm1 +4.98, bon_mm0 +4.35, bon_mm1 +6.00, steer_mm0 +2.98, steer_mm1 +5.25, argmax_pred +2.50, catboost +5.87, oracle +24.39
+  all subsets, bottom50, % to undef: hsel +8.48, grad_mm0 +4.17, grad_mm1 +9.18, bon_mm0 +5.58, bon_mm1 +10.33, steer_mm0 +7.15, steer_mm1 +10.90, argmax_pred +7.96, catboost +11.97, oracle +23.65
+  kind m, all subsets, all boxes (11875), % to undef: catboost +6.18, oracle +15.88
+  kind p, all subsets, all boxes (11874), % to undef: catboost +4.82, oracle +13.36
+=== transfer SAM3 -> SAM2.1 exp_res/pool_SAM2.1_mp -> exp_res/cb_SAM3_on_SAM2.1_mp Thu Oct 29 10:32:56 PM MSK 2026
+catboost 1.2.10, GPU, 1 GPU(s) visible, devices 0
+loaded exp_res/pool_SAM2.1_mp: 1649934 candidates, 24999 boxes, 500 images (20s)
+features: 282 (54 base, 44 pool-relative sources, categorical ['c_kind']); missing here: 0 (35s)
+done in 1.2 min -> exp_res/cb_SAM3_on_SAM2.1_mp
+  natural, bottom50, % to undef: hsel +0.59, grad_mm0 +1.13, grad_mm1 +1.66, bon_mm0 +4.11, bon_mm1 +4.32, steer_mm0 +6.50, steer_mm1 +6.69, argmax_pred +5.33, catboost +8.59, oracle +16.13
+  medical, bottom50, % to undef: hsel -2.41, grad_mm0 +3.27, grad_mm1 +0.92, bon_mm0 +5.16, bon_mm1 +3.02, steer_mm0 +3.61, steer_mm1 -2.53, argmax_pred -5.40, catboost +0.05, oracle +21.79
+  all subsets, bottom50, % to undef: hsel -0.31, grad_mm0 +1.77, grad_mm1 +1.44, bon_mm0 +4.43, bon_mm1 +3.93, steer_mm0 +5.63, steer_mm1 +3.93, argmax_pred +2.11, catboost +6.02, oracle +17.83
+  kind m, all subsets, all boxes (11875), % to undef: catboost +1.97, oracle +11.48
+  kind p, all subsets, all boxes (11874), % to undef: catboost +1.11, oracle +9.39
+=== done Thu Oct 29 10:34:09 PM MSK 2026, status 0
+##### 3/3 the analysis table Thu Oct 29 10:34:09 PM MSK 2026
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/build_paper_table.py:143: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"steer_mm1_{_a(al)}_head"] = R[f"multi_head_{_a(al)}"]
+SAM: 24999 boxes ({'m': 12500, 'p': 12499}), 23749 scored by CatBoost, 248 columns (18s)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/build_paper_table.py:143: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"steer_mm1_{_a(al)}_head"] = R[f"multi_head_{_a(al)}"]
+SAM2.1: 24999 boxes ({'m': 12500, 'p': 12499}), 23749 scored by CatBoost, 249 columns (17s)
+/home/jovyan/shares/SR006.nfs2/pishugin/new/BREPS/scripts/build_paper_table.py:143: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  D[f"steer_mm1_{_a(al)}_head"] = R[f"multi_head_{_a(al)}"]
+SAM3: 24999 boxes ({'m': 12500, 'p': 12499}), 23749 scored by CatBoost, 243 columns (17s)
+ model annotation  domain  undef_iou  hsel_iou  grad_mm0_iou  grad_mm1_iou  bon_mm0_iou  bon_mm1_iou  steer_mm0_astar_iou  steer_mm1_astar_iou  argmax_pred_iou  cb_iou  cbT_iou  cb_mobile_trained_iou  pool_oracle_iou
+   SAM    desktop     all     0.7411    0.7673        0.7506        0.7674       0.7515       0.7692               0.7626               0.7758           0.7547  0.7932   0.7758                    NaN           0.8342
+   SAM    desktop medical     0.6446    0.6500        0.6467        0.6459       0.6488       0.6478               0.6420               0.6517           0.6327  0.6792   0.6469                    NaN           0.7302
+   SAM    desktop natural     0.7856    0.8215        0.7985        0.8235       0.7989       0.8253               0.8182               0.8331           0.8110  0.8458   0.8353                    NaN           0.8822
+   SAM     mobile     all     0.7258    0.7568        0.7409        0.7609       0.7434       0.7625               0.7553               0.7681           0.7483  0.7875   0.7702                 0.7880           0.8353
+   SAM     mobile medical     0.6304    0.6335        0.6342        0.6325       0.6366       0.6341               0.6319               0.6361           0.6169  0.6695   0.6320                 0.6672           0.7254
+   SAM     mobile natural     0.7698    0.8137        0.7901        0.8202       0.7927       0.8217               0.8122               0.8290           0.8089  0.8419   0.8339                 0.8438           0.8860
+SAM2.1    desktop     all     0.7712    0.7641        0.7720        0.7667       0.7755       0.7713               0.7838               0.7722           0.7617  0.7998   0.7814                    NaN           0.8400
+SAM2.1    desktop medical     0.6447    0.6249        0.6478        0.6332       0.6520       0.6398               0.6455               0.6146           0.6012  0.6718   0.6265                    NaN           0.7222
+SAM2.1    desktop natural     0.8296    0.8283        0.8293        0.8284       0.8325       0.8320               0.8477               0.8450           0.8357  0.8589   0.8529                    NaN           0.8943
+SAM2.1     mobile     all     0.7553    0.7460        0.7604        0.7555       0.7686       0.7629               0.7742               0.7603           0.7553  0.7944   0.7724                 0.7942           0.8391
+SAM2.1     mobile medical     0.6290    0.6065        0.6370        0.6208       0.6393       0.6244               0.6294               0.5939           0.5847  0.6593   0.6056                 0.6585           0.7128
+SAM2.1     mobile natural     0.8135    0.8104        0.8174        0.8176       0.8282       0.8268               0.8410               0.8371           0.8340  0.8567   0.8494                 0.8569           0.8974
+  SAM3    desktop     all     0.7720    0.7751        0.7779        0.7841       0.7823       0.7832               0.7895               0.7882           0.7760  0.8030      NaN                    NaN           0.8391
+  SAM3    desktop medical     0.6502    0.6673        0.6534        0.6768       0.6660       0.6758               0.6860               0.6916           0.6514  0.7038      NaN                    NaN           0.7501
+  SAM3    desktop natural     0.8282    0.8249        0.8354        0.8337       0.8359       0.8327               0.8373               0.8328           0.8336  0.8488      NaN                    NaN           0.8802
+  SAM3     mobile     all     0.7597    0.7615        0.7692        0.7745       0.7747       0.7753               0.7780               0.7782           0.7677  0.7953      NaN                 0.7956           0.8376
+  SAM3     mobile medical     0.6429    0.6535        0.6476        0.6671       0.6600       0.6658               0.6704               0.6753           0.6354  0.6869      NaN                 0.6865           0.7417
+  SAM3     mobile natural     0.8136    0.8114        0.8253        0.8241       0.8276       0.8258               0.8276               0.8256           0.8287  0.8453      NaN                 0.8460           0.8819
+SAM: m rows vs the mobile pool: 12500/12500 boxes found, worst grad_mm0_iou max |d| 0.94
+SAM2.1: m rows vs the mobile pool: 12500/12500 boxes found, worst grad_mm0_iou max |d| 0.25
+SAM3: m rows vs the mobile pool: 12500/12500 boxes found, worst steer_mm0_a32_iou max |d| 0.96
+wrote exp_res/paper_table_mp.csv (74997 rows x 249 columns, 150 MB) and paper_table_mp_columns.md (71s)
+##### done Thu Oct 29 10:35:20 PM MSK 2026, status 0 (log: exp_res/paper_all_mp.log)
